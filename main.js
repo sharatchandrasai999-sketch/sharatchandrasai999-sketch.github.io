@@ -1,11 +1,6 @@
 (function(){
 var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* ── theme ── */
-var root=document.documentElement,tBtn=document.getElementById('themeBtn');
-function setTheme(t){root.setAttribute('data-theme',t);tBtn.textContent=t==='dark'?'☀':'◑';try{localStorage.setItem('sharat-theme',t);}catch(e){}}
-tBtn.addEventListener('click',function(){setTheme(root.getAttribute('data-theme')==='dark'?'light':'dark');});
-
 /* ── progress ── */
 var bar=document.getElementById('progress');
 function onScroll(){var h=document.documentElement,m=h.scrollHeight-h.clientHeight;bar.style.width=(m>0?(h.scrollTop/m*100):0)+'%';}
@@ -114,7 +109,6 @@ if($p){
     {label:'Experience',sub:'Roles',ic:'⧫',kw:'experience work',run:function(){go('experience');}},
     {label:'Education',sub:'Degrees',ic:'⊡',kw:'education degree',run:function(){go('education');}},
     {label:'Contact',sub:'Get in touch',ic:'✉',kw:'contact email',run:function(){go('contact');}},
-    {label:'Toggle theme',sub:'Light / dark',ic:'◑',kw:'theme dark light',run:function(){setTheme(root.getAttribute('data-theme')==='dark'?'light':'dark');close();}},
     {label:'Copy email',sub:EMAIL,ic:'@',kw:'copy email address',run:copyEmail},
     {label:'Email me',sub:'Open mail client',ic:'→',kw:'email mailto',run:function(){close();window.location.href='mailto:'+EMAIL;}}
   ];

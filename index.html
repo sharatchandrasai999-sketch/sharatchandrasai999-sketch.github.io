@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<script>document.documentElement.className+=" js";try{var st=localStorage.getItem('sharat-theme');if(st){document.documentElement.setAttribute('data-theme',st);}}catch(e){}</script>
+<script>document.documentElement.className+=" js";</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sharat Chandra Sai Boddu - AI Engineer</title>
 <meta name="description" content="AI Engineer building practical tooling around large language models - systems that make LLM output cheaper to run and easier to trust. Two projects run live on this page.">
@@ -35,41 +35,58 @@
     <div class="nav-r">
       <a href="#work">Work</a>
       <a href="#demos">Demos</a>
-      <a href="#experience">Experience</a>
-      <a href="#about">About</a>
-      <a href="#skills">Skills</a>
-      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
       <button class="icbtn kb" id="paletteBtn" aria-label="Command menu (⌘K)" title="⌘K">⌘K</button>
-      <button class="icbtn" id="themeBtn" aria-label="Toggle theme" title="Toggle theme">☀</button>
-      <a href="#contact" class="btn-sm fill nav-cta">Contact</a>
     </div>
   </div>
 </nav>
 <main id="top" tabindex="-1">
-  <header class="hero">
-    <div class="wrap">
-      <div class="hero-text reveal">
+  <!-- ═══ HERO BENTO ═══ -->
+  <section class="bento-top">
+    <div class="wrap bento-grid">
+      <article class="card hero-card reveal">
         <p class="avail"><span class="dot" aria-hidden="true"></span>Open to work</p>
-        <p class="role-eyebrow">SHARAT CHANDRA SAI BODDU</p>
-        <h1>AI Engineer</h1>
-        <p class="termline"><span class="prompt">$</span> AI ENGINEER</p>
-        <p class="thesis">I build small AI tools that do one job well, with tests, and you can run them right here.</p>
+        <div>
+          <h1>Sharat Chandra Sai Boddu</h1>
+          <p class="role-line">AI Engineer</p>
+          <p class="termline"><span class="prompt">$</span> AI ENGINEER</p>
+          <p class="thesis">I build small AI tools that do one job well, with tests, and you can run them right here.</p>
+        </div>
         <div class="hero-actions">
           <a class="btn-sm fill hero-cta" href="#work">See the work</a>
           <a class="btn-sm" href="#demos">Try the demos</a>
           <a class="btn-sm resume-btn" href="resume.pdf" target="_blank" rel="noopener">Resume</a>
         </div>
-        <div class="proof-strip">
-          <a class="proof-item" href="https://github.com/simonw/llm/pull/1726" target="_blank" rel="noopener"><span class="proof-check">✓</span><span>Merged PR #1726 · simonw/llm</span></a>
-          <a class="proof-item" href="#work"><span class="proof-check">✓</span><span>ExtractEval · 24 tests</span></a>
-          <a class="proof-item" href="#work"><span class="proof-check">✓</span><span>TokenLens · 56 tests</span></a>
-        </div>
-      </div>
+      </article>
+      <figure class="card photo-card reveal">
+        <img src="photo.jpg" alt="Sharat Chandra Sai Boddu" width="633" height="887">
+        <figcaption class="photo-pill"><span class="dot" aria-hidden="true"></span>Open to work</figcaption>
+      </figure>
+      <article class="card stat-card reveal">
+        <div class="stat-label">Where</div>
+        <div><div class="stat-value">Denton, TX</div><div class="stat-sub">Central Time</div></div>
+      </article>
+      <article class="card stat-card tint reveal">
+        <div class="stat-label">Building</div>
+        <div><div class="stat-value stat-small">TokenLens</div><div class="stat-sub">Price an LLM prompt across 16 models before you send it.</div></div>
+      </article>
+      <article class="card stat-card reveal">
+        <div class="stat-label">GitHub</div>
+        <div><div class="stat-value">Merged PR #1726</div><div class="stat-sub">simonw/llm · 179 tests passing across 12 repos</div></div>
+      </article>
     </div>
-  </header>
+  </section>
+
+  <!-- ═══ ABOUT ═══ -->
+  <section class="bento-section" id="about">
+    <div class="wrap">
+      <div class="reveal"><div class="section-label">About</div><h2>Who I am</h2></div>
+      <div class="card about-card reveal"><p>I am Sharat, an AI engineer in Denton, Texas. I finished my master's in AI at UNT in May 2026, and I build small tools that solve one problem clearly: price a prompt before you send it, check whether an extraction is right, sum up a video you have no time to watch. My code is public, my tests run green, and one of my fixes is merged upstream in simonw/llm. I am open to AI engineer roles where I can keep shipping like that.</p></div>
+    </div>
+  </section>
 
   <!-- ═══ WORK ═══ -->
-  <section class="section" id="work">
+  <section class="bento-section" id="work">
     <div class="wrap">
       <div class="reveal"><div class="section-label">Work</div><h2>What I've built</h2></div>
     <article class="case reveal">
@@ -216,7 +233,7 @@
   <path d="M410 86 H440" class="conn" marker-end="url(#arr3)"/>
   <path d="M560 86 H590" class="conn" marker-end="url(#arr3)"/>
   <path d="M720 86 H750" class="conn" marker-end="url(#arr3)"/>
-  <rect x="440" y="140" width="280" height="36" rx="8" class="nd"/>
+  <rect x="410" y="140" width="340" height="36" rx="8" class="nd"/>
   <text x="580" y="163" text-anchor="middle" class="sub">backends: mock / free Groq / self-hosted vLLM</text>
   <path d="M580 140 V112" class="conn" marker-end="url(#arr3)"/>
 </svg>
@@ -242,73 +259,85 @@
     </article>
       <h3 class="grid-h reveal">All projects</h3>
       <div class="proj-grid">
-      <article class="proj reveal">
+      <article class="proj reveal"><span class="tag-pill">CLI</span>
+
         <h3>TokenLens</h3>
         <p>Price an LLM prompt across 16 models before you send it.</p>
         <div class="proj-meta">56 tests</div>
         <div class="case-links"><a class="demo-link" href="/showcase/#tokenlens">Try it</a><a class="repo-link" href="https://github.com/sharatchandrasai999-sketch/tokenlens" target="_blank" rel="noopener">GitHub ↗</a></div>
       </article>
-      <article class="proj reveal">
+      <article class="proj reveal"><span class="tag-pill">EVAL</span>
+
         <h3>ExtractEval</h3>
         <p>Score LLM extractions against a schema, and send only the uncertain fields to review.</p>
         <div class="proj-meta">24 tests</div>
         <div class="case-links"><a class="demo-link" href="/showcase/#extracteval">Try it</a><a class="repo-link" href="https://github.com/sharatchandrasai999-sketch/extracteval" target="_blank" rel="noopener">GitHub ↗</a></div>
       </article>
-      <article class="proj reveal">
+      <article class="proj reveal"><span class="tag-pill">API</span>
+
         <h3>Video Summarizer</h3>
         <p>Turn a long video into a short summary with key points and chapters.</p>
         <div class="proj-meta">24 tests</div>
         <div class="case-links"><a class="demo-link" href="/showcase/#video-summarizer">Try it</a><a class="demo-link" href="/showcase/#video-summarizer">Watch the video</a><a class="repo-link" href="https://github.com/sharatchandrasai999-sketch/video-summarizer" target="_blank" rel="noopener">GitHub ↗</a></div>
       </article>
-      <article class="proj reveal">
+      <article class="proj reveal"><span class="tag-pill">SITE</span>
+
         <h3>Career Compass</h3>
         <p>Screen real job postings for visa wording and build a tailored resume.</p>
         <div class="proj-meta">Live site</div>
         <div class="case-links"><a class="demo-link" href="https://sharatchandrasai999-sketch.github.io/career-compass/">Live site</a><a class="repo-link" href="https://github.com/sharatchandrasai999-sketch/career-compass" target="_blank" rel="noopener">GitHub ↗</a></div>
       </article>
-      <article class="proj reveal">
+      <article class="proj reveal"><span class="tag-pill">PROMPTS</span>
+
         <h3>PromptVault</h3>
         <p>Version prompts and A/B test them on a fixed test set.</p>
         <div class="proj-meta">9 tests</div>
         <div class="case-links"><a class="demo-link" href="/showcase/#promptvault">Try it</a><a class="repo-link" href="https://github.com/sharatchandrasai999-sketch/promptvault" target="_blank" rel="noopener">GitHub ↗</a></div>
       </article>
-      <article class="proj reveal">
+      <article class="proj reveal"><span class="tag-pill">MEETINGS</span>
+
         <h3>MeetingScribe</h3>
         <p>Turn a meeting transcript into a summary and action items.</p>
         <div class="proj-meta">11 tests</div>
         <div class="case-links"><a class="demo-link" href="/showcase/#meetingscribe">Try it</a><a class="repo-link" href="https://github.com/sharatchandrasai999-sketch/meetingscribe" target="_blank" rel="noopener">GitHub ↗</a></div>
       </article>
-      <article class="proj reveal">
+      <article class="proj reveal"><span class="tag-pill">SUPPORT</span>
+
         <h3>SupportSage</h3>
         <p>Triage support tickets: category, priority, draft reply.</p>
         <div class="proj-meta">8 tests</div>
         <div class="case-links"><a class="demo-link" href="/showcase/#supportsage">Try it</a><a class="repo-link" href="https://github.com/sharatchandrasai999-sketch/supportsage" target="_blank" rel="noopener">GitHub ↗</a></div>
       </article>
-      <article class="proj reveal">
+      <article class="proj reveal"><span class="tag-pill">DATA</span>
+
         <h3>DataDrift</h3>
         <p>Compare two CSVs and flag the columns that drifted.</p>
         <div class="proj-meta">10 tests</div>
         <div class="case-links"><a class="demo-link" href="/showcase/#datadrift">Try it</a><a class="repo-link" href="https://github.com/sharatchandrasai999-sketch/datadrift" target="_blank" rel="noopener">GitHub ↗</a></div>
       </article>
-      <article class="proj reveal">
+      <article class="proj reveal"><span class="tag-pill">CODE</span>
+
         <h3>CodeReviewBot</h3>
         <p>Review a diff for secrets, TODOs, debug prints, and long functions.</p>
         <div class="proj-meta">11 tests</div>
         <div class="case-links"><a class="demo-link" href="/showcase/#codereviewbot">Try it</a><a class="repo-link" href="https://github.com/sharatchandrasai999-sketch/codereviewbot" target="_blank" rel="noopener">GitHub ↗</a></div>
       </article>
-      <article class="proj reveal">
+      <article class="proj reveal"><span class="tag-pill">NEWS</span>
+
         <h3>NewsDigest</h3>
         <p>Turn an RSS feed into a grouped daily digest.</p>
         <div class="proj-meta">9 tests</div>
         <div class="case-links"><a class="demo-link" href="/showcase/#newsdigest">Try it</a><a class="repo-link" href="https://github.com/sharatchandrasai999-sketch/newsdigest" target="_blank" rel="noopener">GitHub ↗</a></div>
       </article>
-      <article class="proj reveal">
+      <article class="proj reveal"><span class="tag-pill">MODEL</span>
+
         <h3>ChurnSignal</h3>
         <p>Train a churn model on synthetic data and predict one customer.</p>
         <div class="proj-meta">7 tests</div>
         <div class="case-links"><a class="demo-link" href="/showcase/#churnsignal">Try it</a><a class="repo-link" href="https://github.com/sharatchandrasai999-sketch/churnsignal" target="_blank" rel="noopener">GitHub ↗</a></div>
       </article>
-      <article class="proj reveal">
+      <article class="proj reveal"><span class="tag-pill">EMAIL</span>
+
         <h3>EmailPilot</h3>
         <p>Sort an inbox into urgent, important, fyi, and spam.</p>
         <div class="proj-meta">10 tests</div>
@@ -320,7 +349,7 @@
   </section>
 
   <!-- ═══ DEMOS ═══ -->
-  <section class="section" id="demos">
+  <section class="bento-section" id="demos">
     <div class="wrap">
       <div class="reveal"><div class="section-label">Live demos</div><h2>Don't take my word for it - try them</h2><p class="section-note">no servers · runs in your browser</p></div>
       <div class="reveal" style="margin-top:32px;">
@@ -374,6 +403,7 @@
         <div class="demo-foot">Demo runs a deterministic local extractor. The production framework uses the Anthropic Claude API with YAML-defined schemas. Leaderboard figures are illustrative.</div>
       </div>
       </div>
+
       <div class="reveal" style="margin-top:40px;">
         <div class="demo-intro"><h3>TokenLens</h3><span class="live-badge">interactive</span></div>
         <p class="demo-cap">Paste a prompt, pick a model, and see the token count and projected cost update live. Then compare the same request across every model, with routing savings called out.</p>
@@ -395,15 +425,19 @@
         <div class="demo-foot">Offline estimate (~within 15% of exact tokenization). Rates are approximate public prices; the full tool ships exact per-model pricing.</div>
       </div>
       </div>
+
       <div class="reveal" style="margin-top:36px;text-align:center"><a href="/showcase/">Try all 12 projects in your browser, running the real code &rarr;</a></div>
+
     </div>
   </section>
 
-  <!-- ═══ EXPERIENCE ═══ -->
-  <section class="section" id="experience">
+  <!-- ═══ EXPERIENCE + EDUCATION ═══ -->
+  <section class="bento-section">
     <div class="wrap">
-      <div class="reveal"><div class="section-label">Experience</div><h2>Where I've worked</h2></div>
-      <div class="tl" style="margin-top:28px;">
+      <div class="bento-duo">
+        <div class="card duo-card reveal" id="experience">
+          <div class="section-label">Worked on</div><h2>Where I've worked</h2>
+          <div class="tl">
       <div class="tl-item reveal">
         <div class="tl-head"><span class="tl-role">AI Intern</span><span class="tl-when">Nov 2026–Present</span></div>
         <div class="tl-org">Thea Solutions LLC <span class=loc>/ Austin, TX · Remote</span></div>
@@ -424,91 +458,73 @@
         <div class="tl-org">Verzeo <span class=loc>/ Hyderabad · Hybrid</span></div>
         <div class="tl-meta">Built Android UI with the Android SDK; earned the program certificate.</div>
       </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══ ABOUT ═══ -->
-  <section class="section" id="about">
-    <div class="wrap">
-      <div class="reveal"><div class="section-label">About</div><h2>Who I am</h2></div>
-      <div class="about-prose reveal" style="margin-top:28px;"><p>I am Sharat, an AI engineer in Denton, Texas. I finished my master's in AI at UNT in May 2026, and I build small tools that solve one problem clearly: price a prompt before you send it, check whether an extraction is right, sum up a video you have no time to watch. My code is public, my tests run green, and one of my fixes is merged upstream in simonw/llm. I am open to AI engineer roles where I can keep shipping like that.</p></div>
-    </div>
-  </section>
-
-  <!-- ═══ SKILLS ═══ -->
-  <section class="section" id="skills">
-    <div class="wrap">
-      <div class="reveal"><div class="section-label">Skills</div><h2>What I work with</h2></div>
-      <div class="chips skill-chips reveal" style="margin-top:28px;">
-        <span class="chip">Python</span>
-        <span class="chip">PySpark</span>
-        <span class="chip">Machine Learning</span>
-        <span class="chip">LLM Application Development</span>
-        <span class="chip">LLM Evaluation</span>
-        <span class="chip">Prompt Engineering</span>
-        <span class="chip">Data Engineering</span>
-        <span class="chip">Delta Lake</span>
-        <span class="chip">MLflow</span>
-        <span class="chip">scikit-learn</span>
-        <span class="chip">pandas</span>
-        <span class="chip">Flask</span>
-        <span class="chip">Natural Language Processing</span>
-        <span class="chip">Data Cleaning</span>
-        <span class="chip">Model Evaluation</span>
-        <span class="chip">Cost Optimization</span>
-        <span class="chip">REST API Development</span>
-        <span class="chip">CLI Development</span>
-        <span class="chip">Docker</span>
-        <span class="chip">GitHub</span>
-        <span class="chip">Unit Testing</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══ EDUCATION ═══ -->
-  <section class="section" id="education">
-    <div class="wrap">
-      <div class="reveal"><div class="section-label">Education</div><h2>Where I studied</h2></div>
-      <div class="tl" style="margin-top:28px;">
+          </div>
+        </div>
+        <div class="card duo-card reveal" id="education">
+          <div class="section-label">Education</div><h2>Where I studied</h2>
+          <div class="tl">
       <div class="tl-item reveal">
         <div class="tl-head"><span class="tl-role">M.S. Artificial Intelligence</span><span class="tl-when">May 2026</span></div>
         <div class="tl-org">University of North Texas <span class=loc>/ Denton, TX · GPA 3.64</span></div>
         <div class="tl-meta">Coursework: Fundamentals of AI, Software Development for AI, Big Data and Data Science, Machine Learning, Data Visualization, Information Retrieval, Deep Learning, Feature Engineering, Natural Language Processing, Empirical Analysis, Data Mining.</div>
       </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- ═══ CREDENTIALS ═══ -->
-  <section class="section" id="credentials">
+  <!-- ═══ SKILLS + CREDENTIALS ═══ -->
+  <section class="bento-section">
     <div class="wrap">
-      <div class="reveal"><div class="section-label">Credentials</div><h2>Certifications</h2></div>
-      <div class="duo single reveal" style="margin-top:28px;">
-        <ul>
+      <div class="bento-duo">
+        <div class="card duo-card reveal" id="skills">
+          <div class="section-label">Stack</div><h2>What I work with</h2>
+          <div class="skill-group">
+            <h3>Languages</h3>
+            <div class="chips"><span class="chip">Python</span></div>
+          </div>
+          <div class="skill-group">
+            <h3>Machine Learning</h3>
+            <div class="chips"><span class="chip">Machine Learning</span><span class="chip">LLM Application Development</span><span class="chip">LLM Evaluation</span><span class="chip">Prompt Engineering</span><span class="chip">Natural Language Processing</span><span class="chip">Model Evaluation</span><span class="chip">scikit-learn</span><span class="chip">MLflow</span></div>
+          </div>
+          <div class="skill-group">
+            <h3>Data Engineering</h3>
+            <div class="chips"><span class="chip">PySpark</span><span class="chip">Data Engineering</span><span class="chip">Delta Lake</span><span class="chip">pandas</span><span class="chip">Data Cleaning</span></div>
+          </div>
+          <div class="skill-group">
+            <h3>Engineering</h3>
+            <div class="chips"><span class="chip">Flask</span><span class="chip">REST API Development</span><span class="chip">CLI Development</span><span class="chip">Docker</span><span class="chip">GitHub</span><span class="chip">Unit Testing</span><span class="chip">Cost Optimization</span></div>
+          </div>
+        </div>
+        <div class="card duo-card reveal" id="credentials">
+          <div class="section-label">Credentials</div><h2>Certifications</h2>
+          <ul class="cred-list">
           <li><span class="arr">→</span> Hugging Face LLM Course <span class="meta">2026</span></li>
           <li><span class="arr">→</span> Databricks AI Agent <span class="meta">2026</span></li>
           <li><span class="arr">→</span> Responsive Web Design <span class="meta">freeCodeCamp · 2023</span></li>
-        </ul>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- ═══ CONTACT ═══ -->
-  <section class="contact" id="contact">
+  <section class="bento-section" id="contact">
     <div class="wrap">
-      <div class="reveal"><div class="section-label">Let's talk</div>
-      <p class="contact-sub">The fastest way to reach me is email: sharatchandrasai999@gmail.com</p>
-      <div class="contact-cta">
-        <a class="mailto" href="mailto:sharatchandrasai999@gmail.com">sharatchandrasai999@gmail.com <span class="arw">↗</span></a>
-        <a class="btn-sm resume-btn" href="resume.pdf" target="_blank" rel="noopener">Resume</a>
-      </div>
-      <div class="contact-links">
-        <a href="tel:+19406293865"><span class="lab">tel</span> (940) 629-3865</a>
-        <a class="linkedin-link" href="https://www.linkedin.com/in/sharat-chandra-sai-boddu-6504673a6" target="_blank" rel="noopener"><span class="lab">in</span> LinkedIn ↗</a>
-        <a class="github-link" href="https://github.com/sharatchandrasai999-sketch" target="_blank" rel="noopener"><span class="lab">gh</span> GitHub ↗</a>
-        <span><span class="lab">loc</span> Denton, TX</span>
-      </div>
+      <div class="card contact-card reveal">
+        <div class="section-label">Contact</div>
+        <p class="contact-sub">The fastest way to reach me is email: sharatchandrasai999@gmail.com</p>
+        <div class="contact-cta">
+          <a class="mailto" href="mailto:sharatchandrasai999@gmail.com">sharatchandrasai999@gmail.com <span class="arw">↗</span></a>
+          <a class="btn-sm resume-btn" href="resume.pdf" target="_blank" rel="noopener">Resume</a>
+        </div>
+        <div class="contact-links">
+          <a href="tel:+19406293865"><span class="lab">tel</span> (940) 629-3865</a>
+          <a class="linkedin-link" href="https://www.linkedin.com/in/sharat-chandra-sai-boddu-6504673a6" target="_blank" rel="noopener"><span class="lab">in</span> LinkedIn ↗</a>
+          <a class="github-link" href="https://github.com/sharatchandrasai999-sketch" target="_blank" rel="noopener"><span class="lab">gh</span> GitHub ↗</a>
+          <span><span class="lab">loc</span> Denton, TX</span>
+        </div>
       </div>
     </div>
   </section>
