@@ -169,17 +169,24 @@ input[type=range]{width:100%;accent-color:var(--signal);}
 /* ── architecture diagram ── */
 .arch{margin:8px 0 24px;overflow-x:auto;border:1px solid var(--trace);background:var(--surface);border-radius:8px;padding:12px 10px;}
 .arch svg{width:100%;min-width:660px;height:auto;display:block;}
-.arch .nd{fill:var(--bg);stroke:var(--trace-s);stroke-width:1.2;}
-.arch .nd.hi{stroke:var(--signal);stroke-width:1.6;}
+.arch .nd{fill:var(--trace);stroke:var(--trace-s);stroke-width:1.2;}
+.arch .nd.hi{fill:var(--signal-wash);stroke:var(--signal);stroke-width:1.6;}
 .arch .nd.alt{fill:var(--surface);stroke:var(--trace);}
 .arch .pl{stroke-width:1.2;}
 .arch .pl.ok{fill:var(--ok-bg);stroke:var(--ok);}
 .arch .pl.rw{fill:var(--warn-bg);stroke:var(--warn);}
 .arch .pl.rj{fill:var(--err-bg);stroke:var(--err);}
 .arch text{font-family:var(--mono);font-size:11.5px;fill:var(--ink);}
+.arch text.main{font-size:13px;}
+.arch text.sub{fill:var(--stone);font-size:11px;}
+.arch text.grn{fill:var(--signal);}
+.arch text.lane{font-size:12px;}
+.arch text.ok{fill:var(--ok);}
+.arch text.warn{fill:var(--warn);}
+.arch text.err{fill:var(--err);}
 .arch .conn{stroke:var(--signal);stroke-width:1.4;fill:none;}
 .arch .flow{stroke:var(--signal);stroke-width:1.4;fill:none;stroke-dasharray:5 7;animation:flowmv 1s linear infinite;}
-.arch marker path{stroke:var(--signal);fill:none;stroke-width:1.3;}
+.arch marker path{fill:var(--signal);stroke:none;}
 @keyframes flowmv{to{stroke-dashoffset:-24}}
 
 /* ── timeline ── */

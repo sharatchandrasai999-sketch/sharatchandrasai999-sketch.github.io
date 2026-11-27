@@ -79,29 +79,29 @@
       <h4 class="case-h">System architecture</h4>
       <div class="arch">
 <svg viewBox="0 0 920 190" role="img" aria-label="TokenLens architecture: prompt text is counted, priced across 16 models, then optimized with trim, route, and cap.">
-  <defs><marker id="arr" viewBox="0 0 8 8" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="#3fb950"/></marker></defs>
-  <rect x="10" y="60" width="140" height="52" rx="8" fill="#161b22" stroke="#21262d"/>
-  <text x="80" y="80" text-anchor="middle" fill="#e6edf3" font-family="monospace" font-size="13">prompt text</text>
-  <text x="80" y="98" text-anchor="middle" fill="#a8b3bd" font-family="monospace" font-size="11">your words</text>
-  <rect x="190" y="60" width="160" height="52" rx="8" fill="#161b22" stroke="#21262d"/>
-  <text x="270" y="80" text-anchor="middle" fill="#e6edf3" font-family="monospace" font-size="13">count tokens</text>
-  <text x="270" y="98" text-anchor="middle" fill="#a8b3bd" font-family="monospace" font-size="11">approx, or tiktoken</text>
-  <rect x="390" y="60" width="160" height="52" rx="8" fill="#161b22" stroke="#21262d"/>
-  <text x="470" y="80" text-anchor="middle" fill="#e6edf3" font-family="monospace" font-size="13">price it</text>
-  <text x="470" y="98" text-anchor="middle" fill="#a8b3bd" font-family="monospace" font-size="11">16 models</text>
-  <rect x="590" y="60" width="160" height="52" rx="8" fill="#161b22" stroke="#3fb950"/>
-  <text x="670" y="80" text-anchor="middle" fill="#e6edf3" font-family="monospace" font-size="13">optimize</text>
-  <text x="670" y="98" text-anchor="middle" fill="#a8b3bd" font-family="monospace" font-size="11">trim, route, cap</text>
-  <rect x="770" y="60" width="140" height="52" rx="8" fill="#12261a" stroke="#3fb950"/>
-  <text x="840" y="80" text-anchor="middle" fill="#e6edf3" font-family="monospace" font-size="13">cost before</text>
-  <text x="840" y="98" text-anchor="middle" fill="#3fb950" font-family="monospace" font-size="11">cost after</text>
-  <path d="M150 86 H190" stroke="#3fb950" marker-end="url(#arr)"/>
-  <path d="M350 86 H390" stroke="#3fb950" marker-end="url(#arr)"/>
-  <path d="M550 86 H590" stroke="#3fb950" marker-end="url(#arr)"/>
-  <path d="M750 86 H770" stroke="#3fb950" marker-end="url(#arr)"/>
-  <rect x="390" y="140" width="160" height="36" rx="8" fill="#161b22" stroke="#21262d"/>
-  <text x="470" y="163" text-anchor="middle" fill="#a8b3bd" font-family="monospace" font-size="11">prices.json (estimates)</text>
-  <path d="M470 140 V112" stroke="#3fb950" marker-end="url(#arr)"/>
+  <defs><marker id="arr" viewBox="0 0 8 8" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6"/></marker></defs>
+  <rect x="10" y="60" width="140" height="52" rx="8" class="nd"/>
+  <text x="80" y="80" text-anchor="middle" class="main">prompt text</text>
+  <text x="80" y="98" text-anchor="middle" class="sub">your words</text>
+  <rect x="190" y="60" width="160" height="52" rx="8" class="nd"/>
+  <text x="270" y="80" text-anchor="middle" class="main">count tokens</text>
+  <text x="270" y="98" text-anchor="middle" class="sub">approx, or tiktoken</text>
+  <rect x="390" y="60" width="160" height="52" rx="8" class="nd"/>
+  <text x="470" y="80" text-anchor="middle" class="main">price it</text>
+  <text x="470" y="98" text-anchor="middle" class="sub">16 models</text>
+  <rect x="590" y="60" width="160" height="52" rx="8" class="nd hi"/>
+  <text x="670" y="80" text-anchor="middle" class="main">optimize</text>
+  <text x="670" y="98" text-anchor="middle" class="sub">trim, route, cap</text>
+  <rect x="770" y="60" width="140" height="52" rx="8" class="nd hi"/>
+  <text x="840" y="80" text-anchor="middle" class="main">cost before</text>
+  <text x="840" y="98" text-anchor="middle" class="sub grn">cost after</text>
+  <path d="M150 86 H190" class="conn" marker-end="url(#arr)"/>
+  <path d="M350 86 H390" class="conn" marker-end="url(#arr)"/>
+  <path d="M550 86 H590" class="conn" marker-end="url(#arr)"/>
+  <path d="M750 86 H770" class="conn" marker-end="url(#arr)"/>
+  <rect x="390" y="140" width="160" height="36" rx="8" class="nd"/>
+  <text x="470" y="163" text-anchor="middle" class="sub">prices.json (estimates)</text>
+  <path d="M470 140 V112" class="conn" marker-end="url(#arr)"/>
 </svg>
       </div>
 <div class="case-block signal"><p>Trade-off: counting uses an approximate method by default, exact tiktoken counting is optional. Approx is fast with nothing to download and lands within about 15% of exact, which is close enough for a cost decision. Exact counting is there when the number itself matters.</p></div>
@@ -132,38 +132,38 @@
       <h4 class="case-h">System architecture</h4>
       <div class="arch">
 <svg viewBox="0 0 920 220" role="img" aria-label="ExtractEval architecture: a YAML schema and JSONL cases go to a provider, then type-aware scoring, then a confidence router with three lanes.">
-  <defs><marker id="arr2" viewBox="0 0 8 8" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="#3fb950"/></marker></defs>
-  <rect x="10" y="30" width="150" height="52" rx="8" fill="#161b22" stroke="#21262d"/>
-  <text x="85" y="50" text-anchor="middle" fill="#e6edf3" font-family="monospace" font-size="13">task.yaml</text>
-  <text x="85" y="68" text-anchor="middle" fill="#a8b3bd" font-family="monospace" font-size="11">schema + rules</text>
-  <rect x="10" y="110" width="150" height="52" rx="8" fill="#161b22" stroke="#21262d"/>
-  <text x="85" y="130" text-anchor="middle" fill="#e6edf3" font-family="monospace" font-size="13">data/*.jsonl</text>
-  <text x="85" y="148" text-anchor="middle" fill="#a8b3bd" font-family="monospace" font-size="11">cases + answers</text>
-  <rect x="200" y="70" width="150" height="52" rx="8" fill="#161b22" stroke="#21262d"/>
-  <text x="275" y="90" text-anchor="middle" fill="#e6edf3" font-family="monospace" font-size="13">provider</text>
-  <text x="275" y="108" text-anchor="middle" fill="#a8b3bd" font-family="monospace" font-size="11">mock / Anthropic</text>
-  <rect x="390" y="70" width="160" height="52" rx="8" fill="#161b22" stroke="#21262d"/>
-  <text x="470" y="90" text-anchor="middle" fill="#e6edf3" font-family="monospace" font-size="13">type-aware scoring</text>
-  <text x="470" y="108" text-anchor="middle" fill="#a8b3bd" font-family="monospace" font-size="11">per field, per rule</text>
-  <rect x="590" y="70" width="150" height="52" rx="8" fill="#161b22" stroke="#3fb950"/>
-  <text x="665" y="90" text-anchor="middle" fill="#e6edf3" font-family="monospace" font-size="13">confidence router</text>
-  <text x="665" y="108" text-anchor="middle" fill="#a8b3bd" font-family="monospace" font-size="11">three lanes</text>
-  <rect x="770" y="26" width="140" height="36" rx="18" fill="#0d2818" stroke="#3fb950"/>
-  <text x="840" y="49" text-anchor="middle" fill="#3fb950" font-family="monospace" font-size="12">auto-approve</text>
-  <rect x="770" y="78" width="140" height="36" rx="18" fill="#161b22" stroke="#d29922"/>
-  <text x="840" y="101" text-anchor="middle" fill="#d29922" font-family="monospace" font-size="12">human review</text>
-  <rect x="770" y="130" width="140" height="36" rx="18" fill="#161b22" stroke="#f85149"/>
-  <text x="840" y="153" text-anchor="middle" fill="#f85149" font-family="monospace" font-size="12">reject</text>
-  <rect x="390" y="170" width="160" height="36" rx="8" fill="#161b22" stroke="#21262d"/>
-  <text x="470" y="193" text-anchor="middle" fill="#a8b3bd" font-family="monospace" font-size="11">model leaderboard</text>
-  <path d="M160 56 H200" stroke="#3fb950" marker-end="url(#arr2)"/>
-  <path d="M160 136 H200" stroke="#3fb950" marker-end="url(#arr2)"/>
-  <path d="M350 96 H390" stroke="#3fb950" marker-end="url(#arr2)"/>
-  <path d="M550 96 H590" stroke="#3fb950" marker-end="url(#arr2)"/>
-  <path d="M740 80 C752 80 752 44 770 44" stroke="#3fb950" marker-end="url(#arr2)"/>
-  <path d="M740 96 H770" stroke="#3fb950" marker-end="url(#arr2)"/>
-  <path d="M740 112 C752 112 752 148 770 148" stroke="#3fb950" marker-end="url(#arr2)"/>
-  <path d="M470 122 V170" stroke="#3fb950" marker-end="url(#arr2)"/>
+  <defs><marker id="arr2" viewBox="0 0 8 8" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6"/></marker></defs>
+  <rect x="10" y="30" width="150" height="52" rx="8" class="nd"/>
+  <text x="85" y="50" text-anchor="middle" class="main">task.yaml</text>
+  <text x="85" y="68" text-anchor="middle" class="sub">schema + rules</text>
+  <rect x="10" y="110" width="150" height="52" rx="8" class="nd"/>
+  <text x="85" y="130" text-anchor="middle" class="main">data/*.jsonl</text>
+  <text x="85" y="148" text-anchor="middle" class="sub">cases + answers</text>
+  <rect x="200" y="70" width="150" height="52" rx="8" class="nd"/>
+  <text x="275" y="90" text-anchor="middle" class="main">provider</text>
+  <text x="275" y="108" text-anchor="middle" class="sub">mock / Anthropic</text>
+  <rect x="390" y="70" width="160" height="52" rx="8" class="nd"/>
+  <text x="470" y="90" text-anchor="middle" class="main">type-aware scoring</text>
+  <text x="470" y="108" text-anchor="middle" class="sub">per field, per rule</text>
+  <rect x="590" y="70" width="150" height="52" rx="8" class="nd hi"/>
+  <text x="665" y="90" text-anchor="middle" class="main">confidence router</text>
+  <text x="665" y="108" text-anchor="middle" class="sub">three lanes</text>
+  <rect x="770" y="26" width="140" height="36" rx="18" class="pl ok"/>
+  <text x="840" y="49" text-anchor="middle" class="lane ok">auto-approve</text>
+  <rect x="770" y="78" width="140" height="36" rx="18" class="pl rw"/>
+  <text x="840" y="101" text-anchor="middle" class="lane warn">human review</text>
+  <rect x="770" y="130" width="140" height="36" rx="18" class="pl rj"/>
+  <text x="840" y="153" text-anchor="middle" class="lane err">reject</text>
+  <rect x="390" y="170" width="160" height="36" rx="8" class="nd"/>
+  <text x="470" y="193" text-anchor="middle" class="sub">model leaderboard</text>
+  <path d="M160 56 H200" class="conn" marker-end="url(#arr2)"/>
+  <path d="M160 136 H200" class="conn" marker-end="url(#arr2)"/>
+  <path d="M350 96 H390" class="conn" marker-end="url(#arr2)"/>
+  <path d="M550 96 H590" class="conn" marker-end="url(#arr2)"/>
+  <path d="M740 80 C752 80 752 44 770 44" class="conn" marker-end="url(#arr2)"/>
+  <path d="M740 96 H770" class="conn" marker-end="url(#arr2)"/>
+  <path d="M740 112 C752 112 752 148 770 148" class="conn" marker-end="url(#arr2)"/>
+  <path d="M470 122 V170" class="conn" marker-end="url(#arr2)"/>
 </svg>
       </div>
 <div class="case-block signal"><p>Trade-off: the router has three lanes instead of a binary pass/fail. A hard threshold wastes human time on output the model already got right. Three lanes send only the uncertain fields to review, at the cost of a threshold that needs tuning per task.</p></div>
@@ -192,33 +192,33 @@
       <h4 class="case-h">System architecture</h4>
       <div class="arch">
 <svg viewBox="0 0 920 190" role="img" aria-label="Video summarizer architecture: video file to audio to transcript to chunks to prompts to a language model, returning a summary with key points and chapters.">
-  <defs><marker id="arr3" viewBox="0 0 8 8" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="#3fb950"/></marker></defs>
-  <rect x="10" y="60" width="110" height="52" rx="8" fill="#161b22" stroke="#21262d"/>
-  <text x="65" y="80" text-anchor="middle" fill="#e6edf3" font-family="monospace" font-size="13">video file</text>
-  <text x="65" y="98" text-anchor="middle" fill="#a8b3bd" font-family="monospace" font-size="11">mp4, etc.</text>
-  <rect x="150" y="60" width="110" height="52" rx="8" fill="#161b22" stroke="#21262d"/>
-  <text x="205" y="80" text-anchor="middle" fill="#e6edf3" font-family="monospace" font-size="13">ffmpeg</text>
-  <text x="205" y="98" text-anchor="middle" fill="#a8b3bd" font-family="monospace" font-size="11">audio out</text>
-  <rect x="290" y="60" width="120" height="52" rx="8" fill="#161b22" stroke="#21262d"/>
-  <text x="350" y="80" text-anchor="middle" fill="#e6edf3" font-family="monospace" font-size="13">Whisper</text>
-  <text x="350" y="98" text-anchor="middle" fill="#a8b3bd" font-family="monospace" font-size="11">transcript</text>
-  <rect x="440" y="60" width="120" height="52" rx="8" fill="#161b22" stroke="#21262d"/>
-  <text x="500" y="80" text-anchor="middle" fill="#e6edf3" font-family="monospace" font-size="13">chunking</text>
-  <text x="500" y="98" text-anchor="middle" fill="#a8b3bd" font-family="monospace" font-size="11">1200w, 100 overlap</text>
-  <rect x="590" y="60" width="130" height="52" rx="8" fill="#161b22" stroke="#3fb950"/>
-  <text x="655" y="80" text-anchor="middle" fill="#e6edf3" font-family="monospace" font-size="13">prompts</text>
-  <text x="655" y="98" text-anchor="middle" fill="#a8b3bd" font-family="monospace" font-size="11">stuff / map / refine</text>
-  <rect x="750" y="60" width="160" height="52" rx="8" fill="#12261a" stroke="#3fb950"/>
-  <text x="830" y="80" text-anchor="middle" fill="#e6edf3" font-family="monospace" font-size="13">summary</text>
-  <text x="830" y="98" text-anchor="middle" fill="#3fb950" font-family="monospace" font-size="11">points + chapters</text>
-  <path d="M120 86 H150" stroke="#3fb950" marker-end="url(#arr3)"/>
-  <path d="M260 86 H290" stroke="#3fb950" marker-end="url(#arr3)"/>
-  <path d="M410 86 H440" stroke="#3fb950" marker-end="url(#arr3)"/>
-  <path d="M560 86 H590" stroke="#3fb950" marker-end="url(#arr3)"/>
-  <path d="M720 86 H750" stroke="#3fb950" marker-end="url(#arr3)"/>
-  <rect x="440" y="140" width="280" height="36" rx="8" fill="#161b22" stroke="#21262d"/>
-  <text x="580" y="163" text-anchor="middle" fill="#a8b3bd" font-family="monospace" font-size="11">backends: mock / free Groq / self-hosted vLLM</text>
-  <path d="M580 140 V112" stroke="#3fb950" marker-end="url(#arr3)"/>
+  <defs><marker id="arr3" viewBox="0 0 8 8" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6"/></marker></defs>
+  <rect x="10" y="60" width="110" height="52" rx="8" class="nd"/>
+  <text x="65" y="80" text-anchor="middle" class="main">video file</text>
+  <text x="65" y="98" text-anchor="middle" class="sub">mp4, etc.</text>
+  <rect x="150" y="60" width="110" height="52" rx="8" class="nd"/>
+  <text x="205" y="80" text-anchor="middle" class="main">ffmpeg</text>
+  <text x="205" y="98" text-anchor="middle" class="sub">audio out</text>
+  <rect x="290" y="60" width="120" height="52" rx="8" class="nd"/>
+  <text x="350" y="80" text-anchor="middle" class="main">Whisper</text>
+  <text x="350" y="98" text-anchor="middle" class="sub">transcript</text>
+  <rect x="440" y="60" width="120" height="52" rx="8" class="nd"/>
+  <text x="500" y="80" text-anchor="middle" class="main">chunking</text>
+  <text x="500" y="98" text-anchor="middle" class="sub">1200w, 100 overlap</text>
+  <rect x="590" y="60" width="130" height="52" rx="8" class="nd hi"/>
+  <text x="655" y="80" text-anchor="middle" class="main">prompts</text>
+  <text x="655" y="98" text-anchor="middle" class="sub">stuff / map / refine</text>
+  <rect x="750" y="60" width="160" height="52" rx="8" class="nd hi"/>
+  <text x="830" y="80" text-anchor="middle" class="main">summary</text>
+  <text x="830" y="98" text-anchor="middle" class="sub grn">points + chapters</text>
+  <path d="M120 86 H150" class="conn" marker-end="url(#arr3)"/>
+  <path d="M260 86 H290" class="conn" marker-end="url(#arr3)"/>
+  <path d="M410 86 H440" class="conn" marker-end="url(#arr3)"/>
+  <path d="M560 86 H590" class="conn" marker-end="url(#arr3)"/>
+  <path d="M720 86 H750" class="conn" marker-end="url(#arr3)"/>
+  <rect x="440" y="140" width="280" height="36" rx="8" class="nd"/>
+  <text x="580" y="163" text-anchor="middle" class="sub">backends: mock / free Groq / self-hosted vLLM</text>
+  <path d="M580 140 V112" class="conn" marker-end="url(#arr3)"/>
 </svg>
       </div>
 <div class="case-block signal"><p>Trade-off: chunks overlap by 100 words, which costs extra tokens, but a chunk boundary never cuts an idea in half. Chunks are built from whole transcript segments, never mid-sentence. The free Groq backend costs nothing to run; the self-hosted vLLM backend costs compute but keeps everything in-house.</p></div>
