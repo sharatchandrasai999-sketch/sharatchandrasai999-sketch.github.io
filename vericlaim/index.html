@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>vericlaim - Sharat Chandra Sai Boddu</title>
+<meta name="description" content="Decide warranty and consumer disputes automatically, with every decision checked before it ships." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#000;color:#e6edf3;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:#3fb950;text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px 80px}
+.label{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#7d8590}
+header{padding:64px 0 8px}
+h1{font-size:clamp(2rem,5vw,2.9rem);line-height:1.1;letter-spacing:-.02em;margin:12px 0 16px}
+header p{color:#a8b3bd;max-width:62ch}
+header p+p{margin-top:10px}
+header p strong{color:#e6edf3;font-weight:600}
+nav{margin:28px 0 8px;padding:16px 0;border-top:1px solid #21262d;border-bottom:1px solid #21262d}
+nav p{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px;color:#7d8590;margin-bottom:8px}
+nav ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px}
+nav a{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
+section{padding:36px 0;border-bottom:1px solid #21262d}
+h2{font-size:1.45rem;line-height:1.25;margin-bottom:6px}
+h2 a{color:#e6edf3}
+h2 a:hover{color:#3fb950}
+.what{color:#a8b3bd;margin-bottom:16px}
+.note{background:#0d2818;border:1px solid #1f4d2e;border-radius:8px;padding:12px 14px;color:#c9e8d2;font-size:15px;margin-bottom:16px}
+.note.warn{background:#2b1f08;border-color:#6b4d12;color:#f0d9a0}
+.lbl{display:block;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px;color:#7d8590;margin:14px 0 6px}
+textarea,input[type=text],input[type=number],select{width:100%;background:#0d1117;color:#e6edf3;border:1px solid #30363d;border-radius:8px;padding:10px 12px;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px;line-height:1.5}
+textarea:focus,input:focus,select:focus{outline:2px solid #3fb950;outline-offset:1px}
+select{width:auto}
+.hint{font-size:14px;color:#7d8590;margin-top:8px}
+.run{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px;padding:9px 20px;border-radius:8px;border:1px solid #3fb950;background:transparent;color:#3fb950;cursor:pointer;margin-top:14px}
+.run:hover:not(:disabled){background:#3fb950;color:#000}
+.run:disabled{opacity:.45;cursor:wait}
+.status{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px;color:#7d8590;min-height:1.4em;margin-top:10px}
+.out{background:#0d1117;border:1px solid #21262d;border-radius:8px;padding:14px 16px;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13.5px;line-height:1.6;white-space:pre-wrap;word-break:break-word;color:#e6edf3;min-height:52px;margin-top:6px}
+.out:empty::before{content:"Output appears here after you press Run.";color:#4d555e}
+pre.code{background:#0d1117;border:1px solid #21262d;border-radius:8px;padding:14px 16px;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px;line-height:1.55;white-space:pre;overflow:auto;max-height:200px;color:#e6edf3;margin-top:6px}
+.links{margin-top:14px;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
+.links a{margin-right:18px}
+.big-link{display:inline-block;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px;border:1px solid #3fb950;border-radius:8px;padding:10px 18px;margin-top:6px}
+.big-link:hover{background:#3fb950;color:#000;text-decoration:none}
+footer{padding:40px 0 0;color:#7d8590;font-size:15px}
+footer p+p{margin-top:8px}
+@media(max-width:640px){body{font-size:16px}header{padding-top:44px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<p class="label">Sharat Chandra Sai Boddu</p>
+<h1>vericlaim</h1>
+<p><strong>Decide warranty and consumer disputes automatically, with every decision checked before it ships.</strong></p>
+<p>62 tests &middot; deterministic mode matches ground truth 55/55 &middot; benchmark: baseline 50.9% accuracy with 17 unsafe approvals vs optimised 100% with 0 unsafe &middot; 96.2% projected savings</p>
+</header>
+<main>
+<section id="vericlaim">
+<p class="note warn">Recorded run, not live. This project needs its full Python stack with a database and an API server, so the run below is the real output from the project's own deterministic mode on case VC-001, a clean warranty claim.</p>
+<p class="lbl">The claim</p>
+<pre class="code">USB-C hub stopped working after a few weeks. It just will not turn on.
+Receipt: ACME ELECTRONICS, 2026-04-14, USB-C Hub 1 x $39.99, total $43.59
+Policy: [W-1] Warranty covers manufacturing defects for 90 days from purchase.
+Claimed: $43.59 on 2026-05-11 (27 days after purchase)</pre>
+<p class="lbl">Output, recorded from the real run</p>
+<pre class="out">VC-001: APPROVE - Verification passed, no exclusion or eligibility failure, confidence above threshold.
+checks: line_item_sums True, total_math True, claim_window True, exclusion True, amount_claimed True
+model=deterministic cost=$0 cache_hit=False latency=2.9ms
+
+audit trail:
+  VC-001: RECEIVED
+  VC-001: EXTRACTING (deterministic extraction first ($0))
+  VC-001: VERIFYING (verification engine)
+  VC-001: DECIDED (Verification passed, no exclusion or eligibility failure, confidence above threshold.)
+
+ground truth: APPROVE [MATCH]</pre>
+<p class="links"><a href="https://github.com/sharatchandrasai999-sketch/vericlaim#readme">README</a><a href="https://github.com/sharatchandrasai999-sketch/vericlaim">Repo</a></p>
+</section>
+</main>
+<footer>
+<p><a href="../">Back to the portfolio</a> &middot; <a href="../showcase/">All projects</a> &middot; <a href="https://github.com/sharatchandrasai999-sketch/vericlaim">Repo</a></p>
+<p>Every decision is verified before it ships: receipt math, claim window, exclusions, and the amount claimed are all checked.</p>
+</footer>
+</div>
+</body>
+</html>
