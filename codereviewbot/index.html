@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>codereviewbot - Sharat Chandra Sai Boddu</title>
+<meta name="description" content="Paste a code diff, get a review with findings and a verdict. Run it in your browser." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#000;color:#e6edf3;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:#3fb950;text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px 80px}
+.label{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#7d8590}
+header{padding:64px 0 8px}
+h1{font-size:clamp(2rem,5vw,2.9rem);line-height:1.1;letter-spacing:-.02em;margin:12px 0 16px}
+header p{color:#a8b3bd;max-width:62ch}
+header p+p{margin-top:10px}
+header p strong{color:#e6edf3;font-weight:600}
+nav{margin:28px 0 8px;padding:16px 0;border-top:1px solid #21262d;border-bottom:1px solid #21262d}
+nav p{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px;color:#7d8590;margin-bottom:8px}
+nav ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px}
+nav a{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
+section{padding:36px 0;border-bottom:1px solid #21262d}
+h2{font-size:1.45rem;line-height:1.25;margin-bottom:6px}
+h2 a{color:#e6edf3}
+h2 a:hover{color:#3fb950}
+.what{color:#a8b3bd;margin-bottom:16px}
+.note{background:#0d2818;border:1px solid #1f4d2e;border-radius:8px;padding:12px 14px;color:#c9e8d2;font-size:15px;margin-bottom:16px}
+.note.warn{background:#2b1f08;border-color:#6b4d12;color:#f0d9a0}
+.lbl{display:block;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12px;color:#7d8590;margin:14px 0 6px}
+textarea,input[type=text],input[type=number],select{width:100%;background:#0d1117;color:#e6edf3;border:1px solid #30363d;border-radius:8px;padding:10px 12px;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px;line-height:1.5}
+textarea:focus,input:focus,select:focus{outline:2px solid #3fb950;outline-offset:1px}
+select{width:auto}
+.hint{font-size:14px;color:#7d8590;margin-top:8px}
+.run{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px;padding:9px 20px;border-radius:8px;border:1px solid #3fb950;background:transparent;color:#3fb950;cursor:pointer;margin-top:14px}
+.run:hover:not(:disabled){background:#3fb950;color:#000}
+.run:disabled{opacity:.45;cursor:wait}
+.status{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px;color:#7d8590;min-height:1.4em;margin-top:10px}
+.out{background:#0d1117;border:1px solid #21262d;border-radius:8px;padding:14px 16px;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13.5px;line-height:1.6;white-space:pre-wrap;word-break:break-word;color:#e6edf3;min-height:52px;margin-top:6px}
+.out:empty::before{content:"Output appears here after you press Run.";color:#4d555e}
+pre.code{background:#0d1117;border:1px solid #21262d;border-radius:8px;padding:14px 16px;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px;line-height:1.55;white-space:pre;overflow:auto;max-height:200px;color:#e6edf3;margin-top:6px}
+.links{margin-top:14px;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
+.links a{margin-right:18px}
+.big-link{display:inline-block;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px;border:1px solid #3fb950;border-radius:8px;padding:10px 18px;margin-top:6px}
+.big-link:hover{background:#3fb950;color:#000;text-decoration:none}
+footer{padding:40px 0 0;color:#7d8590;font-size:15px}
+footer p+p{margin-top:8px}
+@media(max-width:640px){body{font-size:16px}header{padding-top:44px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<p class="label">Sharat Chandra Sai Boddu</p>
+<h1>codereviewbot</h1>
+<p><strong>Paste a code diff, get a review with findings and a verdict.</strong></p>
+<p>11 tests · diff in, findings and a verdict out</p>
+<p>Press Run and the real project code runs here, in your browser. No server, no API keys, nothing leaves your computer. First run loads Python, which takes a few seconds.</p>
+</header>
+<main>
+<section id="codereviewbot">
+<label class="lbl" for="in-codereviewbot">Unified diff</label>
+<textarea id="in-codereviewbot" rows="12">diff --git a/src/auth.py b/src/auth.py
+index 0000001..0000002 100644
+--- a/src/auth.py
++++ b/src/auth.py
+@@ -1,3 +1,8 @@
+ import os
+ 
+ def get_client():
++    api_key = "sk-test1234567890abcdef"  # TODO: move this to env vars
++    print("starting client")
++    return api_key
+ 
+diff --git a/src/utils.py b/src/utils.py
+index 0000003..0000004 100644
+--- a/src/utils.py
++++ b/src/utils.py
+@@ -1,2 +1,50 @@
+ import json
+ 
++def process_records(records):
++    """Summarise a batch of records into one report dict."""
++    field_01 = records[0]["value"] if 0 &lt; len(records) else 0
++    field_02 = records[1]["value"] if 1 &lt; len(records) else 0
++    field_03 = records[2]["value"] if 2 &lt; len(records) else 0
++    field_04 = records[3]["value"] if 3 &lt; len(records) else 0
++    field_05 = records[4]["value"] if 4 &lt; len(records) else 0
++    field_06 = records[5]["value"] if 5 &lt; len(records) else 0
++    field_07 = records[6]["value"] if 6 &lt; len(records) else 0
++    field_08 = records[7]["value"] if 7 &lt; len(records) else 0
++    field_09 = records[8]["value"] if 8 &lt; len(records) else 0
++    field_10 = records[9]["value"] if 9 &lt; len(records) else 0
++    field_11 = records[10]["value"] if 10 &lt; len(records) else 0
++    field_12 = records[11]["value"] if 11 &lt; len(records) else 0
++    field_13 = records[12]["value"] if 12 &lt; len(records) else 0
++    field_14 = records[13]["value"] if 13 &lt; len(records) else 0
++    field_15 = records[14]["value"] if 14 &lt; len(records) else 0
++    field_16 = records[15]["value"] if 15 &lt; len(records) else 0
++    field_17 = records[16]["value"] if 16 &lt; len(records) else 0
++    field_18 = records[17]["value"] if 17 &lt; len(records) else 0
++    field_19 = records[18]["value"] if 18 &lt; len(records) else 0
++    field_20 = records[19]["value"] if 19 &lt; len(records) else 0
++    field_21 = records[20]["value"] if 20 &lt; len(records) else 0
++    field_22 = records[21]["value"] if 21 &lt; len(records) else 0
++    field_23 = records[22]["value"] if 22 &lt; len(records) else 0
++    field_24 = records[23]["value"] if 23 &lt; len(records) else 0
++    field_25 = records[24]["value"] if 24 &lt; len(records) else 0
++    field_26 = records[25]["value"] if 25 &lt; len(records) else 0
++    field_27 = records[26]["value"] if 26 &lt; len(records) else 0
++    field_28 = records[27]["value"] if 27 &lt; len(records) else 0
++    field_29 = records[28]["value"] if 28 &lt; len(records) else 0
++    field_30 = records[29]["value"] if 29 &lt; len(records) else 0
++    field_31 = records[30]["value"] if 30 &lt; len(records) else 0
++    field_32 = records[31]["value"] if 31 &lt; len(records) else 0
++    field_33 = records[32]["value"] if 32 &lt; len(records) else 0
++    field_34 = records[33]["value"] if 33 &lt; len(records) else 0
++    field_35 = records[34]["value"] if 34 &lt; len(records) else 0
++    field_36 = records[35]["value"] if 35 &lt; len(records) else 0
++    field_37 = records[36]["value"] if 36 &lt; len(records) else 0
++    field_38 = records[37]["value"] if 37 &lt; len(records) else 0
++    field_39 = records[38]["value"] if 38 &lt; len(records) else 0
++    field_40 = records[39]["value"] if 39 &lt; len(records) else 0
++    field_41 = records[40]["value"] if 40 &lt; len(records) else 0
++    field_42 = records[41]["value"] if 41 &lt; len(records) else 0
++    field_43 = records[42]["value"] if 42 &lt; len(records) else 0
++    total = sum(v for v in [
++        field_01,
++        field_02,
++        field_03,
++        field_04,
++    ] if isinstance(v, (int, float)))
++    return {"total": total}</textarea>
+<p class="hint">The key in the sample is a fake test key. It is there so the reviewer has a secret to flag.</p>
+<button class="run" data-demo="codereviewbot">Run</button>
+<p class="status" id="status-codereviewbot" aria-live="polite"></p>
+<pre class="out" id="out-codereviewbot"></pre>
+<p class="links"><a href="https://github.com/sharatchandrasai999-sketch/codereviewbot#readme">README</a><a href="https://github.com/sharatchandrasai999-sketch/codereviewbot">Repo</a></p>
+</section>
+</main>
+<footer>
+<p><a href="../">Back to the portfolio</a> &middot; <a href="../showcase/">All projects</a> &middot; <a href="https://github.com/sharatchandrasai999-sketch/codereviewbot">Repo</a></p>
+<p>Built with Python in the browser (Pyodide). The demo fetches the project source from GitHub and runs it here.</p>
+</footer>
+</div>
+<script>
+"use strict";
+var PYODIDE_URL = "https://cdn.jsdelivr.net/pyodide/v0.29.0/full/pyodide.js";
+var PYODIDE_INDEX = "https://cdn.jsdelivr.net/pyodide/v0.29.0/full/";
+var RAW = "https://raw.githubusercontent.com/sharatchandrasai999-sketch/";
+var pyodidePromise = null;
+var loadedPkgs = {};
+
+function setStatus(el, text) { if (el) el.textContent = text; }
+function normalize(s) { return String(s).replace(/[\u2014\u2013]/g, "-"); }
+
+function loadScript(src) {
+  return new Promise(function (resolve, reject) {
+    var s = document.createElement("script");
+    s.src = src;
+    s.onload = resolve;
+    s.onerror = function () { reject(new Error("Could not load Python from the CDN. Check your connection and try again.")); };
+    document.head.appendChild(s);
+  });
+}
+
+async function getPyodide(statusEl) {
+  if (!pyodidePromise) {
+    pyodidePromise = (async function () {
+      setStatus(statusEl, "Loading Python in your browser (first run only)...");
+      await loadScript(PYODIDE_URL);
+      var py = await loadPyodide({ indexURL: PYODIDE_INDEX });
+      return py;
+    })();
+  }
+  return pyodidePromise;
+}
+
+async function needPkgs(py, pkgs, statusEl) {
+  var missing = pkgs.filter(function (p) { return !loadedPkgs[p]; });
+  if (missing.length) {
+    setStatus(statusEl, "Loading " + missing.join(", ") + " (first run only)...");
+    await py.loadPackage(missing);
+    missing.forEach(function (p) { loadedPkgs[p] = true; });
+  }
+}
+
+async function mountFiles(py, files, statusEl) {
+  for (var i = 0; i < files.length; i++) {
+    var rel = files[i][0], fsPath = files[i][1];
+    var dir = fsPath.slice(0, fsPath.lastIndexOf("/"));
+    py.FS.mkdirTree(dir);
+    if (py.FS.analyzePath(fsPath).exists) continue;
+    setStatus(statusEl, "Fetching " + rel.split("/")[0] + " code from GitHub...");
+    var res = await fetch(RAW + rel);
+    if (!res.ok) throw new Error("Could not fetch " + rel + " (HTTP " + res.status + ").");
+    var buf = new Uint8Array(await res.arrayBuffer());
+    py.FS.writeFile(fsPath, buf);
+  }
+}
+
+var REQUESTS_STUB = String.raw`
+import sys, types
+if "requests" not in sys.modules:
+    _req = types.ModuleType("requests")
+    class _RequestException(Exception):
+        pass
+    _req.RequestException = _RequestException
+    def _req_get(*args, **kwargs):
+        raise _RequestException("network is off in this demo")
+    _req.get = _req_get
+    sys.modules["requests"] = _req
+`;
+
+var DEMOS = {
+tokenlens: {
+  pkgs: [],
+  files: [
+    ["tokenlens/main/src/tokenlens/__init__.py", "/tokenlens/src/tokenlens/__init__.py"],
+    ["tokenlens/main/src/tokenlens/tokenizer.py", "/tokenlens/src/tokenlens/tokenizer.py"],
+    ["tokenlens/main/src/tokenlens/pricing.py", "/tokenlens/src/tokenlens/pricing.py"],
+    ["tokenlens/main/src/tokenlens/optimizer.py", "/tokenlens/src/tokenlens/optimizer.py"],
+    ["tokenlens/main/src/tokenlens/cache.py", "/tokenlens/src/tokenlens/cache.py"],
+    ["tokenlens/main/src/tokenlens/integrations.py", "/tokenlens/src/tokenlens/integrations.py"],
+    ["tokenlens/main/src/tokenlens/pipeline.py", "/tokenlens/src/tokenlens/pipeline.py"],
+    ["tokenlens/main/src/tokenlens/budget.py", "/tokenlens/src/tokenlens/budget.py"],
+    ["tokenlens/main/src/tokenlens/prices.json", "/tokenlens/src/tokenlens/prices.json"]
+  ],
+  inputs: function () { return { INPUT_TEXT: document.getElementById("in-tokenlens").value }; },
+  code: String.raw`
+import sys
+if "/tokenlens/src" not in sys.path:
+    sys.path.insert(0, "/tokenlens/src")
+from tokenlens.tokenizer import count_tokens
+from tokenlens.pricing import load_prices, cost_table
+from tokenlens.optimizer import optimize
+text = INPUT_TEXT
+out_tokens = 200
+tokens, method = count_tokens(text, method="approx")
+prices = load_prices("/tokenlens/src/tokenlens/prices.json")
+rows = cost_table(tokens, out_tokens, prices)
+lines = []
+lines.append("input tokens: %d  (counted via %s)" % (tokens, method))
+lines.append("assumed output tokens: %d" % out_tokens)
+lines.append("")
+lines.append("%-18s %10s %10s %10s" % ("model", "input $", "output $", "total $"))
+for r in rows:
+    lines.append("%-18s %10.5f %10.5f %10.5f" % (r["model"], r["input_cost"], r["output_cost"], r["total"]))
+lines.append("")
+lines.append("cheapest: %s ($%.5f)   dearest: %s ($%.5f)" % (rows[0]["model"], rows[0]["total"], rows[-1]["model"], rows[-1]["total"]))
+lines.append("")
+opt = optimize(text, "summarize", out_tokens, prices, default_model="claude-sonnet", method="approx")
+lines.append("optimize: trim %d -> %d tokens" % (opt["trim"]["tokens_before"], opt["trim"]["tokens_after"]))
+lines.append("optimize: route %s -> %s (%s)" % (opt["routing"]["default_model"], opt["routing"]["recommended_model"], opt["routing"]["reason"]))
+lines.append("optimize: suggested output cap %d tokens" % opt["output_cap"]["suggested_max_tokens"])
+lines.append("optimize: $%.5f -> $%.5f (save %.1f%%)" % (opt["totals"]["cost_before"], opt["totals"]["cost_after"], opt["totals"]["saved_pct"]))
+OUT = "\n".join(lines)
+OUT
+`
+},
+extracteval: {
+  pkgs: ["pyyaml"],
+  files: [
+    ["extracteval/main/src/extracteval/__init__.py", "/extracteval/src/extracteval/__init__.py"],
+    ["extracteval/main/src/extracteval/schema.py", "/extracteval/src/extracteval/schema.py"],
+    ["extracteval/main/src/extracteval/runner.py", "/extracteval/src/extracteval/runner.py"],
+    ["extracteval/main/src/extracteval/extract.py", "/extracteval/src/extracteval/extract.py"],
+    ["extracteval/main/src/extracteval/score.py", "/extracteval/src/extracteval/score.py"],
+    ["extracteval/main/src/extracteval/validate.py", "/extracteval/src/extracteval/validate.py"],
+    ["extracteval/main/src/extracteval/confidence.py", "/extracteval/src/extracteval/confidence.py"],
+    ["extracteval/main/tasks/invoices.yaml", "/extracteval/tasks/invoices.yaml"],
+    ["extracteval/main/data/invoices.jsonl", "/extracteval/data/invoices.jsonl"]
+  ],
+  inputs: function () { return {}; },
+  code: String.raw`
+import sys
+if "/extracteval/src" not in sys.path:
+    sys.path.insert(0, "/extracteval/src")
+from extracteval.schema import load_task
+from extracteval.runner import run_eval
+task = load_task("/extracteval/tasks/invoices.yaml")
+res = run_eval(task, provider="mock")
+m = res["metrics"]
+lines = []
+lines.append("%s - mock-baseline (%d cases)" % (task.name, m["n_cases"]))
+for f in task.fields:
+    acc = m[f.name + "_accuracy"] * 100
+    lines.append("%-16s %.1f%%" % (f.name, acc))
+lines.append("EXACT MATCH  %.1f%%" % (m["exact_match"] * 100))
+lines.append("auto-approved %.1f%% (%d of %d)   sent to review %.1f%%   rejected %.1f%%" % (m["auto_approve_rate"] * 100, m["n_auto_approved"], m["n_cases"], m["review_rate"] * 100, m["reject_rate"] * 100))
+OUT = "\n".join(lines)
+OUT
+`
+},
+"video-summarizer": {
+  pkgs: [],
+  files: [
+    ["video-summarizer/main/src/__init__.py", "/videosum/src/__init__.py"],
+    ["video-summarizer/main/src/chunking.py", "/videosum/src/chunking.py"],
+    ["video-summarizer/main/src/summarize.py", "/videosum/src/summarize.py"],
+    ["video-summarizer/main/src/prompts.py", "/videosum/src/prompts.py"]
+  ],
+  inputs: function () { return { INPUT_STRATEGY: document.getElementById("in-video-strategy").value }; },
+  code: String.raw`
+import sys
+if "/videosum" not in sys.path:
+    sys.path.insert(0, "/videosum")
+` + REQUESTS_STUB + String.raw`
+from src.chunking import chunk_segments
+from src.summarize import MockClient, summarize
+from src import prompts
+segments = [
+    {"start": 0.0, "end": 5.0, "text": "welcome to the demo video"},
+    {"start": 5.0, "end": 10.0, "text": "today we learn about summarization"},
+]
+strategy = INPUT_STRATEGY
+chunks = chunk_segments(segments)
+result = summarize(chunks, strategy, MockClient())
+transcript = "\n".join(c["text"] for c in chunks)
+if strategy == "stuff":
+    prompt_shown = prompts.stuff_prompt(transcript)
+else:
+    prompt_shown = prompts.map_prompt(chunks[0]["text"], chunks[0]["start"], chunks[0]["end"])
+lines = []
+lines.append("chunks: %d  (words: %s)" % (len(chunks), ", ".join(str(c["words"]) for c in chunks)))
+lines.append("strategy: %s" % strategy)
+lines.append("")
+lines.append("summary:")
+lines.append(result["summary"])
+lines.append("")
+lines.append("key points:")
+if result["key_points"]:
+    for p in result["key_points"]:
+        lines.append("- " + p)
+else:
+    lines.append("(none - the mock model returns plain text, not bullets)")
+lines.append("")
+lines.append("chapters:")
+if result["chapters"]:
+    for ch in result["chapters"]:
+        lines.append("- %s (starts at %s s)" % (ch["title"], ch["start"]))
+else:
+    lines.append("(none)")
+lines.append("")
+lines.append("the prompt sent for the first chunk:")
+lines.append(prompt_shown)
+OUT = "\n".join(lines)
+OUT
+`
+},
+promptvault: {
+  pkgs: [],
+  files: [
+    ["promptvault/main/src/promptvault/__init__.py", "/promptvault/src/promptvault/__init__.py"],
+    ["promptvault/main/src/promptvault/store.py", "/promptvault/src/promptvault/store.py"],
+    ["promptvault/main/src/promptvault/ab.py", "/promptvault/src/promptvault/ab.py"],
+    ["promptvault/main/src/promptvault/mock.py", "/promptvault/src/promptvault/mock.py"],
+    ["promptvault/main/examples/testset.json", "/promptvault/examples/testset.json"]
+  ],
+  inputs: function () { return { INPUT_V1: document.getElementById("in-pv-v1").value, INPUT_V2: document.getElementById("in-pv-v2").value }; },
+  code: String.raw`
+import sys, shutil
+from pathlib import Path
+if "/promptvault/src" not in sys.path:
+    sys.path.insert(0, "/promptvault/src")
+from promptvault.store import save_prompt
+from promptvault.ab import run_ab
+store = Path("/pv-store")
+if store.exists():
+    shutil.rmtree(store)
+v1 = save_prompt(store, "greet", INPUT_V1)
+v2 = save_prompt(store, "greet", INPUT_V2)
+res = run_ab(store, "greet", 1, 2, "/promptvault/examples/testset.json")
+c1 = int(round(res["v1"]["accuracy"] * res["cases"]))
+c2 = int(round(res["v2"]["accuracy"] * res["cases"]))
+lines = []
+lines.append("Saved 'greet' version %d" % v1)
+lines.append("Saved 'greet' version %d" % v2)
+lines.append("v1: accuracy %.0f%% (%d/%d), mean latency %.3f ms" % (res["v1"]["accuracy"] * 100, c1, res["cases"], res["v1"]["mean_latency_ms"]))
+lines.append("v2: accuracy %.0f%% (%d/%d), mean latency %.3f ms" % (res["v2"]["accuracy"] * 100, c2, res["cases"], res["v2"]["mean_latency_ms"]))
+lines.append("Winner: v%d" % res["winner"])
+OUT = "\n".join(lines)
+OUT
+`
+},
+meetingscribe: {
+  pkgs: [],
+  files: [
+    ["meetingscribe/main/src/meetingscribe/__init__.py", "/meetingscribe/src/meetingscribe/__init__.py"],
+    ["meetingscribe/main/src/meetingscribe/extract.py", "/meetingscribe/src/meetingscribe/extract.py"],
+    ["meetingscribe/main/src/meetingscribe/cli.py", "/meetingscribe/src/meetingscribe/cli.py"]
+  ],
+  inputs: function () { return { INPUT_TEXT: document.getElementById("in-meetingscribe").value }; },
+  code: String.raw`
+import sys
+if "/meetingscribe/src" not in sys.path:
+    sys.path.insert(0, "/meetingscribe/src")
+from meetingscribe.extract import parse_transcript
+from meetingscribe.cli import format_text
+OUT = format_text(parse_transcript(INPUT_TEXT))
+OUT
+`
+},
+supportsage: {
+  pkgs: [],
+  files: [
+    ["supportsage/main/src/supportsage/__init__.py", "/supportsage/src/supportsage/__init__.py"],
+    ["supportsage/main/src/supportsage/triage.py", "/supportsage/src/supportsage/triage.py"]
+  ],
+  inputs: function () { return { INPUT_TEXT: document.getElementById("in-supportsage").value }; },
+  code: String.raw`
+import sys, json
+from collections import Counter
+if "/supportsage/src" not in sys.path:
+    sys.path.insert(0, "/supportsage/src")
+from supportsage.triage import triage_ticket
+tickets = [json.loads(line) for line in INPUT_TEXT.splitlines() if line.strip()]
+triaged = [triage_ticket(t) for t in tickets]
+cats = Counter(t["category"] for t in triaged)
+pris = Counter(t["priority"] for t in triaged)
+lines = []
+lines.append("triaged %d tickets | categories: %s | priorities: %s" % (
+    len(triaged),
+    ", ".join("%s=%d" % (c, cats[c]) for c in sorted(cats)),
+    ", ".join("%s=%d" % (p, pris[p]) for p in sorted(pris))))
+lines.append("")
+for t in triaged:
+    lines.append("#%s [%s / %s] %s" % (t["id"], t["category"], t["priority"], t["subject"]))
+    lines.append("  draft: " + t["draft_reply"])
+OUT = "\n".join(lines)
+OUT
+`
+},
+codereviewbot: {
+  pkgs: [],
+  files: [
+    ["codereviewbot/main/src/codereviewbot/__init__.py", "/codereviewbot/src/codereviewbot/__init__.py"],
+    ["codereviewbot/main/src/codereviewbot/review.py", "/codereviewbot/src/codereviewbot/review.py"]
+  ],
+  inputs: function () { return { INPUT_TEXT: document.getElementById("in-codereviewbot").value }; },
+  code: String.raw`
+import sys
+if "/codereviewbot/src" not in sys.path:
+    sys.path.insert(0, "/codereviewbot/src")
+from codereviewbot.review import review_diff, render_markdown
+findings = review_diff(INPUT_TEXT)
+OUT = render_markdown(findings)
+OUT
+`
+},
+newsdigest: {
+  pkgs: [],
+  files: [
+    ["newsdigest/main/src/newsdigest/__init__.py", "/newsdigest/src/newsdigest/__init__.py"],
+    ["newsdigest/main/src/newsdigest/feed.py", "/newsdigest/src/newsdigest/feed.py"],
+    ["newsdigest/main/src/newsdigest/digest.py", "/newsdigest/src/newsdigest/digest.py"],
+    ["newsdigest/main/data/sample_feed.xml", "/newsdigest/data/sample_feed.xml"]
+  ],
+  inputs: function () { return { INPUT_URL: document.getElementById("in-newsdigest").value }; },
+  code: String.raw`
+import sys
+if "/newsdigest/src" not in sys.path:
+    sys.path.insert(0, "/newsdigest/src")
+` + REQUESTS_STUB + String.raw`
+from newsdigest.feed import collect
+from newsdigest.digest import render_digest
+urls = [INPUT_URL] if INPUT_URL.strip() else []
+items, used_sample = collect(urls)
+lines = []
+if used_sample:
+    lines.append("note: using the bundled sample feed (no live feed in this browser demo)")
+    lines.append("")
+lines.append(render_digest(items))
+OUT = "\n".join(lines)
+OUT
+`
+},
+churnsignal: {
+  pkgs: ["pandas", "scikit-learn", "joblib"],
+  files: [
+    ["churnsignal/main/src/churnsignal/__init__.py", "/churnsignal/src/churnsignal/__init__.py"],
+    ["churnsignal/main/src/churnsignal/model.py", "/churnsignal/src/churnsignal/model.py"]
+  ],
+  inputs: function () {
+    var n = parseInt(document.getElementById("in-churnsignal").value, 10);
+    if (isNaN(n) || n < 50) n = 50;
+    if (n > 5000) n = 5000;
+    return { INPUT_ROWS: n };
+  },
+  code: String.raw`
+import sys
+if "/churnsignal/src" not in sys.path:
+    sys.path.insert(0, "/churnsignal/src")
+from churnsignal.model import generate_synthetic_data, train_model
+df = generate_synthetic_data(INPUT_ROWS, 42)
+model, metrics = train_model(df)
+lines = []
+lines.append("Training on %d synthetic rows (fixed seed)" % INPUT_ROWS)
+lines.append("train: %d rows, test: %d rows" % (metrics["n_train"], metrics["n_test"]))
+lines.append("accuracy:  %.4f" % metrics["accuracy"])
+lines.append("precision: %.4f" % metrics["precision"])
+lines.append("recall:    %.4f" % metrics["recall"])
+OUT = "\n".join(lines)
+OUT
+`
+},
+emailpilot: {
+  pkgs: [],
+  files: [
+    ["emailpilot/main/src/emailpilot/__init__.py", "/emailpilot/src/emailpilot/__init__.py"],
+    ["emailpilot/main/src/emailpilot/rules.py", "/emailpilot/src/emailpilot/rules.py"]
+  ],
+  inputs: function () { return { INPUT_TEXT: document.getElementById("in-emailpilot").value }; },
+  code: String.raw`
+import sys, json
+from collections import Counter
+if "/emailpilot/src" not in sys.path:
+    sys.path.insert(0, "/emailpilot/src")
+from emailpilot.rules import triage, sort_triaged
+emails = [json.loads(line) for line in INPUT_TEXT.splitlines() if line.strip()]
+triaged = sort_triaged([triage(e) for e in emails])
+cats = Counter(e["category"] for e in triaged)
+lines = []
+lines.append("Triaged %d emails: %d urgent, %d important, %d fyi, %d spam." % (
+    len(triaged), cats.get("urgent", 0), cats.get("important", 0), cats.get("fyi", 0), cats.get("spam", 0)))
+lines.append("")
+for e in triaged:
+    lines.append("[%s] %s (from %s)" % (e["category"], e["subject"], e["from"]))
+    if e["draft_reply"]:
+        lines.append("  draft: " + e["draft_reply"])
+OUT = "\n".join(lines)
+OUT
+`
+}
+};
+
+async function runDemo(key) {
+  var d = DEMOS[key];
+  var btn = document.querySelector('[data-demo="' + key + '"]');
+  var status = document.getElementById("status-" + key);
+  var out = document.getElementById("out-" + key);
+  btn.disabled = true;
+  btn.textContent = "Running...";
+  out.textContent = "";
+  try {
+    var py = await getPyodide(status);
+    if (d.pkgs && d.pkgs.length) await needPkgs(py, d.pkgs, status);
+    setStatus(status, "Fetching the project code from GitHub...");
+    await mountFiles(py, d.files, status);
+    var inputs = d.inputs ? d.inputs() : {};
+    Object.keys(inputs).forEach(function (k) { py.globals.set(k, inputs[k]); });
+    setStatus(status, "Running the real code...");
+    var result = py.runPython(d.code);
+    if (result && typeof result === "object" && result.toJs) result = result.toJs();
+    out.textContent = normalize(result);
+    setStatus(status, "Done.");
+  } catch (err) {
+    var msg = err && err.message ? err.message : String(err);
+    out.textContent = "Error: " + msg;
+    setStatus(status, "Something went wrong. Try again, or open the repo README.");
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Run";
+  }
+}
+
+document.querySelectorAll("button.run").forEach(function (btn) {
+  btn.addEventListener("click", function () { runDemo(btn.getAttribute("data-demo")); });
+});
+</script>
+</body>
+</html>
