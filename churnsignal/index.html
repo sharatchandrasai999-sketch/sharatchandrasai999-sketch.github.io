@@ -274,7 +274,10 @@ lines.append("")
 lines.append("chapters:")
 if result["chapters"]:
     for ch in result["chapters"]:
-        lines.append("- %s (starts at %s s)" % (ch["title"], ch["start"]))
+        if "start" in ch:
+            lines.append("- %s (starts at %s s)" % (ch["title"], ch["start"]))
+        else:
+            lines.append("- %s (part %s)" % (ch["title"], ch.get("part", "?")))
 else:
     lines.append("(none)")
 lines.append("")
