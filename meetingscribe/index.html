@@ -162,8 +162,8 @@ var DEMOS = {
 tokenlens: {
   pkgs: [],
   files: [
-    ["tokenlens/main/src/tokenlens/__init__.py", "/tokenlens/src/tokenlens/__init__.py"],
     ["tokenlens/main/src/tokenlens/tokenizer.py", "/tokenlens/src/tokenlens/tokenizer.py"],
+    ["tokenlens/main/src/tokenlens/errors.py", "/tokenlens/src/tokenlens/errors.py"],
     ["tokenlens/main/src/tokenlens/pricing.py", "/tokenlens/src/tokenlens/pricing.py"],
     ["tokenlens/main/src/tokenlens/optimizer.py", "/tokenlens/src/tokenlens/optimizer.py"],
     ["tokenlens/main/src/tokenlens/cache.py", "/tokenlens/src/tokenlens/cache.py"],
@@ -239,12 +239,14 @@ OUT
 `
 },
 "video-summarizer": {
-  pkgs: [],
+  pkgs: ["pydantic"],
   files: [
     ["video-summarizer/main/src/__init__.py", "/videosum/src/__init__.py"],
     ["video-summarizer/main/src/chunking.py", "/videosum/src/chunking.py"],
     ["video-summarizer/main/src/summarize.py", "/videosum/src/summarize.py"],
-    ["video-summarizer/main/src/prompts.py", "/videosum/src/prompts.py"]
+    ["video-summarizer/main/src/prompts.py", "/videosum/src/prompts.py"],
+    ["video-summarizer/main/src/llm_cost.py", "/videosum/src/llm_cost.py"],
+    ["video-summarizer/main/src/schemas.py", "/videosum/src/schemas.py"]
   ],
   inputs: function () { return { INPUT_STRATEGY: document.getElementById("in-video-strategy").value }; },
   code: String.raw`
