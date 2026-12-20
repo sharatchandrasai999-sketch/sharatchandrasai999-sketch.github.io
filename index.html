@@ -2,95 +2,257 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<script>document.documentElement.className+=" js";</script>
+<script>document.documentElement.className+=" js";try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sharat Chandra Sai Boddu - AI Engineer</title>
-<meta name="description" content="AI Engineer building practical tooling around large language models - systems that make LLM output cheaper to run and easier to trust. Two projects run live on this page.">
+<meta name="description" content="AI Engineer who builds LLM tools that are cheaper to run and safe to trust. 17 projects, 574 passing tests, a merged PR in simonw/llm, and a live energy forecasting model you can play with on this page.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231C1917'/><circle cx='16' cy='16' r='5' fill='%233fb950'/></svg>">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://sharatchandrasai999-sketch.github.io/">
 <meta property="og:title" content="Sharat Chandra Sai Boddu - AI Engineer">
-<meta property="og:description" content="Builds practical tooling around large language models - systems that make LLM output cheaper to run and easier to trust, with two working demos built into the page.">
+<meta property="og:description" content="LLM tools that are cheaper to run and safe to trust. 17 projects, 574 passing tests, benchmarks you can check, and demos that run in your browser.">
+<meta property="og:image" content="https://sharatchandrasai999-sketch.github.io/assets/og.png">
+<meta property="og:image:alt" content="Portfolio of Sharat Chandra Sai Boddu, AI Engineer">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FAF7F2">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Sharat Chandra Sai Boddu","jobTitle":"AI Engineer","email":"mailto:sharatchandrasai999@gmail.com","telephone":"+1-940-629-3865","address":{"@type":"PostalAddress","addressLocality":"Denton","addressRegion":"TX","addressCountry":"US"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"University of North Texas"},{"@type":"CollegeOrUniversity","name":"DRK Institute of Science and Technology"}],"knowsAbout":["Machine Learning","LLM Application Development","LLM Evaluation","Natural Language Processing","Python"],"seeks":{"@type":"Demand","name":"AI / ML Engineer role"}}
+{"@context":"https://schema.org","@type":"Person","name":"Sharat Chandra Sai Boddu","jobTitle":"AI Engineer","email":"mailto:sharatchandrasai999@gmail.com","telephone":"+1-940-629-3865","url":"https://sharatchandrasai999-sketch.github.io/","sameAs":["https://github.com/sharatchandrasai999-sketch","https://www.linkedin.com/in/sharat-chandra-sai-boddu-6504673a6"],"address":{"@type":"PostalAddress","addressLocality":"Denton","addressRegion":"TX","addressCountry":"US"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"University of North Texas"},{"@type":"CollegeOrUniversity","name":"DRK Institute of Science and Technology"}],"knowsAbout":["Machine Learning","LLM Application Development","LLM Evaluation","Natural Language Processing","Time Series Forecasting","Python"],"seeks":{"@type":"Demand","name":"AI / ML Engineer role"}}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <a class="skip" href="#top">Skip to content</a>
 <div class="progress" id="progress" aria-hidden="true"></div>
+
+<!-- command palette -->
 <div class="cmdk" id="cmdk" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Command menu">
   <div class="cmdk-bg" data-close></div>
   <div class="cmdk-panel" role="document">
-    <div class="cmdk-input"><span class="cmdk-prompt" aria-hidden="true">›</span><input id="cmdkInput" type="text" placeholder="Jump to a section, run a demo, copy email…" autocomplete="off" spellcheck="false" aria-label="Search commands"><span class="cmdk-esc">esc</span></div>
+    <div class="cmdk-input"><span class="cmdk-prompt" aria-hidden="true">›</span><input id="cmdkInput" type="text" placeholder="Jump to a section, open a project, copy email…" autocomplete="off" spellcheck="false" aria-label="Search commands"><span class="cmdk-esc">esc</span></div>
     <div class="cmdk-list" id="cmdkList" role="listbox"></div>
     <div class="cmdk-foot"><span><b>↑↓</b> navigate</span><span><b>↵</b> select</span><span><b>⌘K</b> toggle</span></div>
   </div>
 </div>
+
+<!-- project modal -->
+<div class="pm" id="pm" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
+  <div class="pm-bg" data-pclose></div>
+  <article class="pm-panel" tabindex="-1">
+    <div class="pm-top">
+      <span class="tag-pill" id="pmTag"></span>
+      <div class="pm-nav">
+        <button class="icbtn" id="pmPrev" aria-label="Previous project">←</button>
+        <button class="icbtn" id="pmNext" aria-label="Next project">→</button>
+        <button class="icbtn" data-pclose aria-label="Close">✕</button>
+      </div>
+    </div>
+    <div class="pm-body">
+      <figure class="pm-shot"><img id="pmImg" alt="" width="1200" height="571"><figcaption id="pmCap"></figcaption></figure>
+      <div class="pm-info">
+        <h3 id="pmTitle"></h3>
+        <p class="pm-q" id="pmQ"></p>
+        <p class="pm-desc" id="pmDesc"></p>
+        <div class="pm-h">The problem</div>
+        <p class="pm-prob" id="pmProb"></p>
+        <div class="pm-h">Measured results</div>
+        <ul class="case-list" id="pmRes"></ul>
+        <div class="pm-h">Built with</div>
+        <div class="chips" id="pmStack"></div>
+        <div class="pm-links" id="pmLinks"></div>
+      </div>
+    </div>
+  </article>
+</div>
+
 <nav class="nav">
   <div class="wrap nav-inner">
     <a href="#top" class="brand"><i aria-hidden="true"></i>SHARAT BODDU</a>
     <div class="nav-r">
-      <a href="#work">Work</a>
+      <a href="#impact">Proof</a>
+      <a href="#forecast">Model</a>
+      <a href="#work">Projects</a>
       <a href="#demos">Demos</a>
+      <a href="#experience">Experience</a>
       <a href="#contact">Contact</a>
+      <button class="icbtn" id="themeBtn" aria-label="Switch dark or light theme" title="Theme"><span class="sun">☀</span><span class="moon">☾</span></button>
       <button class="icbtn kb" id="paletteBtn" aria-label="Command menu (⌘K)" title="⌘K">⌘K</button>
+      <a class="btn-sm fill nav-cv" href="resume.pdf" target="_blank" rel="noopener">Resume</a>
     </div>
   </div>
 </nav>
+
 <main id="top" tabindex="-1">
-  <!-- ═══ HERO BENTO ═══ -->
-  <section class="bento-top">
-    <div class="wrap bento-grid">
-      <article class="card hero-card reveal">
-        <p class="avail"><span class="dot" aria-hidden="true"></span>Open to work</p>
-        <div>
+  <!-- ═══ HERO ═══ -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <article class="card hero-card">
+        <canvas id="net" class="net" aria-hidden="true"></canvas>
+        <div class="hero-in">
+          <p class="avail"><span class="dot" aria-hidden="true"></span>Open to AI / ML engineer roles</p>
           <h1>Sharat Chandra Sai Boddu</h1>
-          <p class="role-line">AI Engineer</p>
-          <p class="termline"><span class="prompt">$</span> AI ENGINEER</p>
-          <p class="thesis">I build small AI tools that do one job well, with tests, and you can run them right here.</p>
-        </div>
-        <div class="hero-actions">
-          <a class="btn-sm fill hero-cta" href="#work">See the work</a>
-          <a class="btn-sm" href="#demos">Try the demos</a>
-          <a class="btn-sm resume-btn" href="resume.pdf" target="_blank" rel="noopener">Resume</a>
+          <p class="role-line">AI Engineer <span class="sep">·</span> <span class="rot" id="rot">LLM evaluation</span></p>
+          <p class="thesis">I build AI tools that are <b>cheaper to run</b> and <b>safe to trust</b>, then prove it with benchmarks, tests, and demos you can run on this page.</p>
+          <div class="term" aria-label="Real commands from my repos">
+            <div class="term-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>~/projects</span><span class="term-note">real commands, shortened output</span></div>
+            <pre class="term-body" id="term" aria-live="off"></pre>
+          </div>
+          <div class="hero-actions">
+            <a class="btn-sm fill hero-cta" href="#impact">See the proof ↓</a>
+            <a class="btn-sm hero-cta2" href="#forecast">Play with my model</a>
+            <a class="btn-sm resume-btn" href="resume.pdf" target="_blank" rel="noopener">Resume</a>
+          </div>
         </div>
       </article>
-      <figure class="card photo-card reveal">
-        <img src="photo.jpg" alt="Sharat Chandra Sai Boddu" width="633" height="887">
-        <figcaption class="photo-pill"><span class="dot" aria-hidden="true"></span>Open to work</figcaption>
+      <figure class="card photo-card">
+        <img src="photo.jpg" alt="Sharat Chandra Sai Boddu" width="633" height="887" fetchpriority="high">
+        <span class="float-badge fb1"><b>Merged PR #1726</b><small>simonw/llm</small></span>
+        <span class="float-badge fb2"><b>M.S. Artificial Intelligence</b><small>UNT · May 2026 · GPA 3.64</small></span>
+        <figcaption class="photo-pill"><span class="dot" aria-hidden="true"></span>Denton, TX · Central Time</figcaption>
       </figure>
-      <article class="card stat-card reveal">
-        <div class="stat-label">Where</div>
-        <div><div class="stat-value">Denton, TX</div><div class="stat-sub">Central Time</div></div>
-      </article>
-      <article class="card stat-card tint reveal">
-        <div class="stat-label">Building</div>
-        <div><div class="stat-value stat-small">Energy Forecasting</div><div class="stat-sub">Hourly grid demand forecast with 2.3% error and a <a href="https://predicting-the-grid.streamlit.app" target="_blank" rel="noopener">live dashboard</a>.</div></div>
-      </article>
-      <article class="card stat-card reveal">
-        <div class="stat-label">GitHub</div>
-        <div><div class="stat-value">Merged PR #1726</div><div class="stat-sub">simonw/llm · 574 tests passing across 16 repos</div></div>
-      </article>
+    </div>
+
+    <div class="wrap">
+      <div class="kpis" id="kpis">
+        <a class="kpi" href="#impact"><span class="kpi-v"><span data-count="574">574</span></span><span class="kpi-l">tests passing</span><span class="kpi-s">across 16 repos, CI green</span></a>
+        <a class="kpi" href="#work"><span class="kpi-v"><span data-count="17">17</span></span><span class="kpi-l">projects shipped</span><span class="kpi-s">LLM, eval, data, full-stack</span></a>
+        <a class="kpi" href="#impact"><span class="kpi-v"><span data-count="0">0</span></span><span class="kpi-l">unsafe approvals</span><span class="kpi-s">VeriClaim, 55-case benchmark</span></a>
+        <a class="kpi" href="#forecast"><span class="kpi-v"><span data-count="2.3" data-dec="1">2.3</span>%</span><span class="kpi-l">forecast error</span><span class="kpi-s">vs 11.0% naive, grid demand</span></a>
+        <a class="kpi" href="#demos"><span class="kpi-v"><span data-count="12">12</span></span><span class="kpi-l">demos in your browser</span><span class="kpi-s">real code, no server, no key</span></a>
+      </div>
+
+      <div class="quick" aria-label="Quick facts">
+        <div class="qf"><span class="qf-k">Now</span><span class="qf-v">AI Intern, Thea Solutions LLC</span></div>
+        <div class="qf"><span class="qf-k">Before</span><span class="qf-v">AI Engineer, Zensar Technologies</span></div>
+        <div class="qf"><span class="qf-k">Upstream</span><span class="qf-v">Fix merged in simonw/llm</span></div>
+        <div class="qf"><span class="qf-k">Strength</span><span class="qf-v">LLM apps + evaluation + forecasting</span></div>
+      </div>
     </div>
   </section>
 
   <!-- ═══ ABOUT ═══ -->
   <section class="bento-section" id="about">
     <div class="wrap">
-      <div class="reveal"><div class="section-label">About</div><h2>Who I am</h2></div>
-      <div class="card about-card reveal"><p>I am Sharat, an AI engineer in Denton, Texas. I finished my master's in AI at UNT in May 2026, and I build small tools that solve one problem clearly: price a prompt before you send it, check whether an extraction is right, sum up a video you have no time to watch. My code is public, my tests run green, and one of my fixes is merged upstream in simonw/llm. I am open to AI engineer roles where I can keep shipping like that.</p></div>
+      <div class="card about-card reveal">
+        <div class="section-label">About</div><h2>Who I am</h2>
+        <p>I am Sharat, an AI engineer in Denton, Texas. I finished my master's in AI at UNT in May 2026, and I build small tools that solve one problem clearly: price a prompt before you send it, check whether an extraction is right, sum up a video you have no time to watch, forecast tomorrow's grid demand. My code is public, my tests run green, and one of my fixes is merged upstream in simonw/llm. I am open to AI engineer roles where I can keep shipping like that.</p>
+        <div class="how">
+          <div class="how-step"><span class="how-n">01</span><b>Find the costly mistake</b><small>A wrong refund, a $0.00 price, a missed peak.</small></div>
+          <div class="how-step"><span class="how-n">02</span><b>Build a messy test set</b><small>55 cases each, adversarial ones included.</small></div>
+          <div class="how-step"><span class="how-n">03</span><b>Let rules check the model</b><small>Deterministic checks veto risky AI output.</small></div>
+          <div class="how-step"><span class="how-n">04</span><b>Measure and ship</b><small>Baseline vs mine, CI, a demo you can run.</small></div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- ═══ WORK ═══ -->
+  <!-- ═══ IMPACT ═══ -->
+  <section class="bento-section" id="impact">
+    <div class="wrap">
+      <div class="reveal"><div class="section-label">Proof, not promises</div><h2>Baseline vs what I built</h2><p class="section-lede">Each project below was measured against a naive baseline on the same 55 messy test cases. Pick a metric. Hover a bar for the exact numbers.</p></div>
+      <div class="impact-grid">
+        <div class="card chart-card reveal">
+          <div class="chart-head">
+            <div class="seg" id="benchSeg" role="tablist" aria-label="Benchmark metric">
+              <button role="tab" aria-selected="true" data-m="acc">Accuracy</button>
+              <button role="tab" aria-selected="false" data-m="err">Errors let through</button>
+              <button role="tab" aria-selected="false" data-m="cost">Cost</button>
+            </div>
+            <div class="legend"><span><i class="lg-base"></i>Baseline</span><span><i class="lg-mine"></i>My system</span></div>
+          </div>
+          <div id="bench" class="bench" aria-live="polite"></div>
+          <p class="chart-note" id="benchNote"></p>
+        </div>
+        <div class="card chart-card reveal">
+          <div class="chart-head"><div><div class="stat-label">Tests per repo</div><div class="big-n"><span data-count="574">574</span> <small>passing</small></div></div></div>
+          <div id="tests" class="tests"></div>
+          <p class="chart-note">Click a bar to open the project.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ FORECAST ═══ -->
+  <section class="bento-section" id="forecast">
+    <div class="wrap">
+      <div class="reveal"><div class="section-label">A real model you can play with</div><h2>What if this week were hotter?</h2><p class="section-lede">This is real output from my energy forecasting model for the PJM East grid (16 years of hourly load and weather). Pick a week, then drag the temperature. Every line comes from the trained model, not an animation.</p></div>
+      <div class="card fc-card reveal">
+        <div class="fc-controls">
+          <div class="seg" id="fcWeeks" role="tablist" aria-label="Week"></div>
+          <div class="fc-slider">
+            <label for="fcTemp" class="fl">Temperature change <b id="fcTempV">+0 °C</b></label>
+            <input type="range" id="fcTemp" min="-5" max="5" step="1" value="0" aria-label="Temperature change in degrees Celsius">
+            <div class="fc-ticks"><span>−5</span><span>0</span><span>+5</span></div>
+          </div>
+        </div>
+        <div class="fc-read" id="fcRead">
+          <div class="fr"><span class="fr-k">Forecast peak</span><span class="fr-v" id="frPeak">-</span></div>
+          <div class="fr"><span class="fr-k">Hours above alert</span><span class="fr-v" id="frAlert">-</span></div>
+          <div class="fr"><span class="fr-k" id="frErrK">Error vs actual</span><span class="fr-v" id="frErr">-</span></div>
+          <div class="fr"><span class="fr-k">Avg temperature</span><span class="fr-v" id="frTemp">-</span></div>
+        </div>
+        <div class="fc-chart" id="fcChart"><div class="fc-loading">Loading model output…</div></div>
+        <div class="fc-legend"><span><i class="lg-act"></i>Actual demand</span><span><i class="lg-fc"></i>Model forecast</span><span><i class="lg-band"></i>80% range</span><span><i class="lg-alert"></i>Grid-stress alert (49,400 MW)</span></div>
+        <p class="chart-note">Test period 2017-01-01 to 2018-08-03, never used for training. The range is a conformalized P10 to P90 band (75.4% coverage on test). Recorded weather stands in for a weather forecast, so real-world error would be somewhat higher.</p>
+      </div>
+      <div class="fc-side">
+        <div class="card mini-card reveal">
+          <div class="stat-label">Hourly error on the test period</div>
+          <div id="fcModels" class="mbars"></div>
+        </div>
+        <div class="card mini-card reveal">
+          <div class="stat-label">Grid-stress days caught</div>
+          <div class="dots-viz" id="fcDays" aria-label="15 of 18 stress days caught, 3 false alarms"></div>
+          <div class="mini-sub"><b>15 of 18</b> caught, <b>3</b> false alarms. The naive guess caught 4, with 14 false alarms.</div>
+        </div>
+        <div class="card mini-card reveal">
+          <div class="stat-label">Backtest error by year (2008–2018)</div>
+          <div id="fcYears" class="years"></div>
+          <div class="mini-sub">Model <b>2.31%</b> overall vs naive every single year.</div>
+        </div>
+        <div class="card mini-card reveal">
+          <div class="stat-label">What drives demand (MW of impact)</div>
+          <div id="fcFeat" class="mbars"></div>
+        </div>
+      </div>
+      <div class="fc-links reveal">
+        <a class="demo-link" href="https://predicting-the-grid.streamlit.app" target="_blank" rel="noopener">Live dashboard ↗</a>
+        <a class="demo-link" href="https://energy-usage-forecasting-from-raw-data-to-a9u4mzn686.openbot.site" target="_blank" rel="noopener">Interactive project story ↗</a>
+        <a class="repo-link" href="https://github.com/sharatchandrasai999-sketch/energy-demand-forecasting" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ PROJECTS ═══ -->
   <section class="bento-section" id="work">
     <div class="wrap">
-      <div class="reveal"><div class="section-label">Work</div><h2>What I've built</h2></div>
-    <article class="case reveal">
+      <div class="reveal"><div class="section-label">Work</div><h2>17 projects. Filter by what you are hiring for.</h2></div>
+      <div class="px-bar reveal">
+        <div class="seg" id="pxCats" role="tablist" aria-label="Project category"></div>
+        <div class="px-tools">
+          <input type="search" id="pxSearch" placeholder="Search a skill: FastAPI, pandas, React…" aria-label="Search projects by name or skill">
+          <select id="pxSort" aria-label="Sort projects"><option value="feat">Featured first</option><option value="tests">Most tests</option><option value="az">A to Z</option><option value="live">Live demo first</option></select>
+        </div>
+      </div>
+      <p class="px-count" id="pxCount" aria-live="polite"></p>
+      <div class="px-grid" id="pxGrid"></div>
+      <p class="grid-foot reveal">574 tests passing across 16 repos. Every "Try it" demo runs the real project code in your browser, with no server and no API key. The video-summarizer demo runs in mock mode, and the data-drift demo shows a recorded run. Both are labeled on the page.</p>
+      <noscript><p>Project list needs JavaScript. All repos: <a href="https://github.com/sharatchandrasai999-sketch?tab=repositories">github.com/sharatchandrasai999-sketch</a></p></noscript>
+
+      <!-- deep dives -->
+      <div class="reveal dd-head"><div class="section-label">Deep dives</div><h2>How three of them work inside</h2></div>
+      <div class="dd reveal">
+        <div class="seg dd-tabs" role="tablist" aria-label="Case study">
+          <button role="tab" aria-selected="true" aria-controls="dd-tokenlens" id="t-tokenlens">TokenLens</button>
+          <button role="tab" aria-selected="false" aria-controls="dd-extracteval" id="t-extracteval">ExtractEval</button>
+          <button role="tab" aria-selected="false" aria-controls="dd-video" id="t-video">Video Summarizer</button>
+        </div>
+
+    <article class="case card" role="tabpanel" id="dd-tokenlens" aria-labelledby="t-tokenlens">
       <h3>TokenLens - see what an LLM request costs before you send it</h3>
+      <div class="case-kpis"><span><b>138</b> tests</span><span><b>96.9%</b> lower cost</span><span><b>21 → 1</b> unsafe approvals</span><span><b>54.5% → 100%</b> verdict accuracy</span></div>
       <h4 class="case-h">The problem</h4>
 <div class="case-block"><p>An LLM bill arrives after you spend. You pick a model, send the prompt, and only learn the cost when the invoice lands. A typo in a model name can price a request at $0.00, which looks free and is wrong. Nobody checks cost before sending because no tool makes it cheap to check.</p></div>
       <h4 class="case-h">System architecture</h4>
@@ -112,10 +274,10 @@
   <rect x="770" y="60" width="140" height="52" rx="8" class="nd hi"/>
   <text x="840" y="80" text-anchor="middle" class="main">cost before</text>
   <text x="840" y="98" text-anchor="middle" class="sub grn">cost after</text>
-  <path d="M150 86 H190" class="conn" marker-end="url(#arr)"/>
-  <path d="M350 86 H390" class="conn" marker-end="url(#arr)"/>
-  <path d="M550 86 H590" class="conn" marker-end="url(#arr)"/>
-  <path d="M750 86 H770" class="conn" marker-end="url(#arr)"/>
+  <path d="M150 86 H190" class="flow" marker-end="url(#arr)"/>
+  <path d="M350 86 H390" class="flow" marker-end="url(#arr)"/>
+  <path d="M550 86 H590" class="flow" marker-end="url(#arr)"/>
+  <path d="M750 86 H770" class="flow" marker-end="url(#arr)"/>
   <rect x="390" y="140" width="160" height="36" rx="8" class="nd"/>
   <text x="470" y="163" text-anchor="middle" class="sub">prices.json (estimates)</text>
   <path d="M470 140 V112" class="conn" marker-end="url(#arr)"/>
@@ -133,17 +295,19 @@
       <h4 class="case-h">Measured outcomes</h4>
 <ul class="case-list">
         <li>138 tests passing, CI green.</li>
+        <li>55-case benchmark (15 adversarial): verdict accuracy 54.5% → 100.0%, unsafe approvals 21 → 1, crashes 4 → 0, total cost $1.16479 → $0.03601 (96.9% lower).</li>
         <li>Prices prompts across 16 models; the cost table sorts cheapest first.</li>
         <li>On the demo input ("Summarize this contract in plain English.", 200 output tokens): 9 input tokens; cheapest is llama-3.1-8b at $0.00004; optimizing from claude-sonnet to mistral-large saves about 60%.</li>
         <li>Prices are estimates from a bundled price file, not live quotes. The page says so.</li>
       </ul>
       <div class="case-foot">
-        <div class="chips"></div>
-<div class="case-links"><a class="demo-link" href="/showcase/#tokenlens">Try it</a><a class="repo-link" href="https://github.com/sharatchandrasai999-sketch/tokenlens" target="_blank" rel="noopener">GitHub ↗</a></div>
+<div class="case-links"><a class="demo-link" href="/tokenlens/">Try it</a><a class="repo-link" href="https://github.com/sharatchandrasai999-sketch/tokenlens" target="_blank" rel="noopener">GitHub ↗</a></div>
       </div>
     </article>
-    <article class="case reveal">
+
+    <article class="case card" role="tabpanel" id="dd-extracteval" aria-labelledby="t-extracteval" hidden>
       <h3>ExtractEval - check whether an LLM extraction is actually right</h3>
+      <div class="case-kpis"><span><b>90</b> tests</span><span><b>27 → 0</b> errors escaped</span><span><b>37.2% → 100%</b> auto-approve precision</span><span><b>99.8%</b> less spend approved on trust</span></div>
       <h4 class="case-h">The problem</h4>
 <div class="case-block"><p>Teams ask an LLM to pull structured fields out of documents, then check the result by hand. There is no standard way to score it: which fields were right, which were wrong, and which ones need a human. Without scoring, every output needs the same manual review, and a confident wrong answer looks the same as a right one.</p></div>
       <h4 class="case-h">System architecture</h4>
@@ -173,13 +337,13 @@
   <text x="840" y="153" text-anchor="middle" class="lane err">reject</text>
   <rect x="390" y="170" width="160" height="36" rx="8" class="nd"/>
   <text x="470" y="193" text-anchor="middle" class="sub">model leaderboard</text>
-  <path d="M160 56 H200" class="conn" marker-end="url(#arr2)"/>
-  <path d="M160 136 H200" class="conn" marker-end="url(#arr2)"/>
-  <path d="M350 96 H390" class="conn" marker-end="url(#arr2)"/>
-  <path d="M550 96 H590" class="conn" marker-end="url(#arr2)"/>
-  <path d="M740 80 C752 80 752 44 770 44" class="conn" marker-end="url(#arr2)"/>
-  <path d="M740 96 H770" class="conn" marker-end="url(#arr2)"/>
-  <path d="M740 112 C752 112 752 148 770 148" class="conn" marker-end="url(#arr2)"/>
+  <path d="M160 56 H200" class="flow" marker-end="url(#arr2)"/>
+  <path d="M160 136 H200" class="flow" marker-end="url(#arr2)"/>
+  <path d="M350 96 H390" class="flow" marker-end="url(#arr2)"/>
+  <path d="M550 96 H590" class="flow" marker-end="url(#arr2)"/>
+  <path d="M740 80 C752 80 752 44 770 44" class="flow" marker-end="url(#arr2)"/>
+  <path d="M740 96 H770" class="flow" marker-end="url(#arr2)"/>
+  <path d="M740 112 C752 112 752 148 770 148" class="flow" marker-end="url(#arr2)"/>
   <path d="M470 122 V170" class="conn" marker-end="url(#arr2)"/>
 </svg>
       </div>
@@ -195,15 +359,17 @@
       <h4 class="case-h">Measured outcomes</h4>
 <ul class="case-list">
         <li>90 tests passing, CI green.</li>
+        <li>55-case benchmark: verdict accuracy 50.9% → 100.0%, errors escaped 27 → 0, auto-approve precision 37.2% → 100.0%, spend approved on trust $2.48114 → $0.00376.</li>
         <li>On the 15-case invoices task with the mock provider: exact match 86.7%. Per field: invoice number 100%, customer 93.3%, date 100%, total 93.3%. Routing: 13 of 15 auto-approved, 1 sent to review, 1 rejected. These are mock-provider numbers, labeled as such on the page.</li>
       </ul>
       <div class="case-foot">
-        <div class="chips"></div>
-<div class="case-links"><a class="demo-link" href="/showcase/#extracteval">Try it</a><a class="repo-link" href="https://github.com/sharatchandrasai999-sketch/extracteval" target="_blank" rel="noopener">GitHub ↗</a></div>
+<div class="case-links"><a class="demo-link" href="/extracteval/">Try it</a><a class="repo-link" href="https://github.com/sharatchandrasai999-sketch/extracteval" target="_blank" rel="noopener">GitHub ↗</a></div>
       </div>
     </article>
-    <article class="case reveal">
+
+    <article class="case card" role="tabpanel" id="dd-video" aria-labelledby="t-video" hidden>
       <h3>Video Summarizer - the watching done for you</h3>
+      <div class="case-kpis"><span><b>97</b> tests</span><span><b>39 → 0</b> errors escaped</span><span><b>29.1% → 100%</b> accuracy</span><span><b>64 s</b> explainer video</span></div>
       <h4 class="case-h">The problem</h4>
 <div class="case-block"><p>Long videos take too long to watch. A one-hour talk holds a few minutes of what you need, but finding those minutes costs the full hour. Skipping around by hand is guessing.</p></div>
       <h4 class="case-h">System architecture</h4>
@@ -228,11 +394,11 @@
   <rect x="750" y="60" width="160" height="52" rx="8" class="nd hi"/>
   <text x="830" y="80" text-anchor="middle" class="main">summary</text>
   <text x="830" y="98" text-anchor="middle" class="sub grn">points + chapters</text>
-  <path d="M120 86 H150" class="conn" marker-end="url(#arr3)"/>
-  <path d="M260 86 H290" class="conn" marker-end="url(#arr3)"/>
-  <path d="M410 86 H440" class="conn" marker-end="url(#arr3)"/>
-  <path d="M560 86 H590" class="conn" marker-end="url(#arr3)"/>
-  <path d="M720 86 H750" class="conn" marker-end="url(#arr3)"/>
+  <path d="M120 86 H150" class="flow" marker-end="url(#arr3)"/>
+  <path d="M260 86 H290" class="flow" marker-end="url(#arr3)"/>
+  <path d="M410 86 H440" class="flow" marker-end="url(#arr3)"/>
+  <path d="M560 86 H590" class="flow" marker-end="url(#arr3)"/>
+  <path d="M720 86 H750" class="flow" marker-end="url(#arr3)"/>
   <rect x="410" y="140" width="340" height="36" rx="8" class="nd"/>
   <text x="580" y="163" text-anchor="middle" class="sub">backends: mock / free Groq / self-hosted vLLM</text>
   <path d="M580 140 V112" class="conn" marker-end="url(#arr3)"/>
@@ -249,137 +415,15 @@
       <h4 class="case-h">Measured outcomes</h4>
 <ul class="case-list">
         <li>97 tests passing, CI green.</li>
+        <li>55-case benchmark: accuracy 29.1% → 100.0%, errors escaped 39 → 0, auto-approve precision 20.4% → 100.0%.</li>
         <li>The free Groq backend (openai/gpt-oss-120b) summarized a real transcript end to end.</li>
         <li>No latency numbers are published, so none appear here. AWS deploy scripts and a cost doc exist; the app is not launched on AWS.</li>
       </ul>
       <div class="case-foot">
-        <div class="chips"></div>
-<div class="case-links"><a class="demo-link" href="/showcase/#video-summarizer">Watch the video</a><a class="demo-link" href="/showcase/#video-summarizer">Try the demo</a><a class="repo-link" href="https://github.com/sharatchandrasai999-sketch/video-summarizer" target="_blank" rel="noopener">GitHub ↗</a></div>
+<div class="case-links"><a class="demo-link" href="/video-summarizer/">Watch the video + try the demo</a><a class="repo-link" href="https://github.com/sharatchandrasai999-sketch/video-summarizer" target="_blank" rel="noopener">GitHub ↗</a></div>
       </div>
     </article>
-      <h3 class="grid-h reveal">All projects</h3>
-      <div class="proj-grid">
-      <article class="proj reveal"><span class="tag-pill">ANALYTICS</span>
-
-        <h3>Energy Demand Forecasting</h3>
-        <p>Forecast hourly electricity demand for the PJM East grid from 16 years of load and weather data, with a 2.3% average error.</p>
-        <div class="proj-meta">25 tests &middot; live dashboard</div>
-        <div class="case-links"><a class="demo-link" href="https://predicting-the-grid.streamlit.app" target="_blank" rel="noopener">Live dashboard</a><a class="demo-link" href="https://energy-usage-forecasting-from-raw-data-to-a9u4mzn686.openbot.site" target="_blank" rel="noopener">Project story</a><a class="repo-link" href="https://github.com/sharatchandrasai999-sketch/energy-demand-forecasting" target="_blank" rel="noopener">GitHub &#8599;</a></div>
-      </article>
-      <article class="proj reveal"><span class="tag-pill">AGENT</span>
-
-        <h3>VeriClaim</h3>
-        <p>Judge consumer and warranty disputes with deterministic checks first and human review for the hard cases.</p>
-        <div class="proj-meta">62 tests</div>
-        <div class="case-links"><a class="demo-link" href="/vericlaim/">Recorded run</a><a class="repo-link" href="https://github.com/sharatchandrasai999-sketch/vericlaim" target="_blank" rel="noopener">GitHub &#8599;</a></div>
-      </article>
-      <article class="proj reveal"><span class="tag-pill">HEALTH</span>
-
-        <h3>ClaimGuard</h3>
-        <p>Check a Medicare claim against real CMS coverage rules before it is sent.</p>
-        <div class="proj-meta">31 tests</div>
-        <div class="case-links"><a class="repo-link" href="https://github.com/sharatchandrasai999-sketch/claim-guard" target="_blank" rel="noopener">GitHub &#8599;</a></div>
-      </article>
-      <article class="proj reveal"><span class="tag-pill">LOGISTICS</span>
-
-        <h3>CargoPulse</h3>
-        <p>Spot shipments at risk from live weather, earthquake and flight data, and draft reroutes.</p>
-        <div class="proj-meta">34 tests</div>
-        <div class="case-links"><a class="repo-link" href="https://github.com/sharatchandrasai999-sketch/cargo-pulse" target="_blank" rel="noopener">GitHub &#8599;</a></div>
-      </article>
-      <article class="proj reveal"><span class="tag-pill">SECURITY</span>
-
-        <h3>PatchBudget</h3>
-        <p>Scan a repo against the NIST vulnerability feed and check whether the vulnerable code is actually called.</p>
-        <div class="proj-meta">22 tests</div>
-        <div class="case-links"><a class="repo-link" href="https://github.com/sharatchandrasai999-sketch/patch-budget" target="_blank" rel="noopener">GitHub &#8599;</a></div>
-      </article>
-      <article class="proj reveal"><span class="tag-pill">CLI</span>
-
-        <h3>TokenLens</h3>
-        <p>Price an LLM prompt across 16 models before you send it.</p>
-        <div class="proj-meta">138 tests</div>
-        <div class="case-links"><a class="demo-link" href="/showcase/#tokenlens">Try it</a><a class="repo-link" href="https://github.com/sharatchandrasai999-sketch/tokenlens" target="_blank" rel="noopener">GitHub ↗</a></div>
-      </article>
-      <article class="proj reveal"><span class="tag-pill">EVAL</span>
-
-        <h3>ExtractEval</h3>
-        <p>Score LLM extractions against a schema, and send only the uncertain fields to review.</p>
-        <div class="proj-meta">90 tests</div>
-        <div class="case-links"><a class="demo-link" href="/showcase/#extracteval">Try it</a><a class="repo-link" href="https://github.com/sharatchandrasai999-sketch/extracteval" target="_blank" rel="noopener">GitHub ↗</a></div>
-      </article>
-      <article class="proj reveal"><span class="tag-pill">API</span>
-
-        <h3>Video Summarizer</h3>
-        <p>Turn a long video into a short summary with key points and chapters.</p>
-        <div class="proj-meta">97 tests</div>
-        <div class="case-links"><a class="demo-link" href="/showcase/#video-summarizer">Try it</a><a class="demo-link" href="/showcase/#video-summarizer">Watch the video</a><a class="repo-link" href="https://github.com/sharatchandrasai999-sketch/video-summarizer" target="_blank" rel="noopener">GitHub ↗</a></div>
-      </article>
-      <article class="proj reveal"><span class="tag-pill">SITE</span>
-
-        <h3>Career Compass</h3>
-        <p>Screen real job postings for visa wording and build a tailored resume.</p>
-        <div class="proj-meta">Live site</div>
-        <div class="case-links"><a class="demo-link" href="https://sharatchandrasai999-sketch.github.io/career-compass/">Live site</a><a class="repo-link" href="https://github.com/sharatchandrasai999-sketch/career-compass" target="_blank" rel="noopener">GitHub ↗</a></div>
-      </article>
-      <article class="proj reveal"><span class="tag-pill">PROMPTS</span>
-
-        <h3>PromptVault</h3>
-        <p>Version prompts and A/B test them on a fixed test set.</p>
-        <div class="proj-meta">9 tests</div>
-        <div class="case-links"><a class="demo-link" href="/showcase/#promptvault">Try it</a><a class="repo-link" href="https://github.com/sharatchandrasai999-sketch/promptvault" target="_blank" rel="noopener">GitHub ↗</a></div>
-      </article>
-      <article class="proj reveal"><span class="tag-pill">MEETINGS</span>
-
-        <h3>MeetingScribe</h3>
-        <p>Turn a meeting transcript into a summary and action items.</p>
-        <div class="proj-meta">11 tests</div>
-        <div class="case-links"><a class="demo-link" href="/showcase/#meetingscribe">Try it</a><a class="repo-link" href="https://github.com/sharatchandrasai999-sketch/meetingscribe" target="_blank" rel="noopener">GitHub ↗</a></div>
-      </article>
-      <article class="proj reveal"><span class="tag-pill">SUPPORT</span>
-
-        <h3>SupportSage</h3>
-        <p>Triage support tickets: category, priority, draft reply.</p>
-        <div class="proj-meta">8 tests</div>
-        <div class="case-links"><a class="demo-link" href="/showcase/#supportsage">Try it</a><a class="repo-link" href="https://github.com/sharatchandrasai999-sketch/supportsage" target="_blank" rel="noopener">GitHub ↗</a></div>
-      </article>
-      <article class="proj reveal"><span class="tag-pill">DATA</span>
-
-        <h3>DataDrift</h3>
-        <p>Compare two CSVs and flag the columns that drifted.</p>
-        <div class="proj-meta">10 tests</div>
-        <div class="case-links"><a class="demo-link" href="/showcase/#datadrift">Try it</a><a class="repo-link" href="https://github.com/sharatchandrasai999-sketch/datadrift" target="_blank" rel="noopener">GitHub ↗</a></div>
-      </article>
-      <article class="proj reveal"><span class="tag-pill">CODE</span>
-
-        <h3>CodeReviewBot</h3>
-        <p>Review a diff for secrets, TODOs, debug prints, and long functions.</p>
-        <div class="proj-meta">11 tests</div>
-        <div class="case-links"><a class="demo-link" href="/showcase/#codereviewbot">Try it</a><a class="repo-link" href="https://github.com/sharatchandrasai999-sketch/codereviewbot" target="_blank" rel="noopener">GitHub ↗</a></div>
-      </article>
-      <article class="proj reveal"><span class="tag-pill">NEWS</span>
-
-        <h3>NewsDigest</h3>
-        <p>Turn an RSS feed into a grouped daily digest.</p>
-        <div class="proj-meta">9 tests</div>
-        <div class="case-links"><a class="demo-link" href="/showcase/#newsdigest">Try it</a><a class="repo-link" href="https://github.com/sharatchandrasai999-sketch/newsdigest" target="_blank" rel="noopener">GitHub ↗</a></div>
-      </article>
-      <article class="proj reveal"><span class="tag-pill">MODEL</span>
-
-        <h3>ChurnSignal</h3>
-        <p>Train a churn model on synthetic data and predict one customer.</p>
-        <div class="proj-meta">7 tests</div>
-        <div class="case-links"><a class="demo-link" href="/showcase/#churnsignal">Try it</a><a class="repo-link" href="https://github.com/sharatchandrasai999-sketch/churnsignal" target="_blank" rel="noopener">GitHub ↗</a></div>
-      </article>
-      <article class="proj reveal"><span class="tag-pill">EMAIL</span>
-
-        <h3>EmailPilot</h3>
-        <p>Sort an inbox into urgent, important, fyi, and spam.</p>
-        <div class="proj-meta">10 tests</div>
-        <div class="case-links"><a class="demo-link" href="/showcase/#emailpilot">Try it</a><a class="repo-link" href="https://github.com/sharatchandrasai999-sketch/emailpilot" target="_blank" rel="noopener">GitHub ↗</a></div>
-      </article>
       </div>
-      <p class="grid-foot reveal">574 tests passing across 16 repos. Every &quot;Try it&quot; demo above runs the real project code in your browser, with no server and no API key. The video-summarizer demo runs in mock mode, and the data-drift demo shows a recorded run. Both are labeled on the page.</p>
     </div>
   </section>
 
@@ -387,12 +431,12 @@
   <section class="bento-section" id="demos">
     <div class="wrap">
       <div class="reveal"><div class="section-label">Live demos</div><h2>Don't take my word for it - try them</h2><p class="section-note">no servers · runs in your browser</p></div>
-      <div class="reveal" style="margin-top:32px;">
+      <div class="reveal" style="margin-top:28px;">
         <div class="demo-intro"><h3>ExtractEval</h3><span class="live-badge">interactive</span></div>
         <p class="demo-cap">Pick a document, see the extractor pull structured fields, score each one against a schema, then drag the confidence threshold and watch the routing verdict change in real time.</p>
 <div class="arch">
         <svg viewBox="0 40 920 230" role="img" aria-label="ExtractEval architecture: YAML schema feeds Claude extraction, then type-aware scoring, then a confidence router." xmlns="http://www.w3.org/2000/svg">
-          <defs><marker id="arr" viewBox="0 0 8 8" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6"/></marker></defs>
+          <defs><marker id="arr4" viewBox="0 0 8 8" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6"/></marker></defs>
           <rect class="nd" x="10" y="110" width="150" height="60" rx="8"/>
           <text text-anchor="middle"><tspan x="85" y="135">task.yaml</tspan><tspan x="85" y="151">schema</tspan></text>
           <rect class="nd" x="190" y="110" width="160" height="60" rx="8"/>
@@ -409,16 +453,16 @@
           <text text-anchor="middle" x="840" y="145">human review</text>
           <rect class="pl rj" x="770" y="174" width="140" height="40" rx="20"/>
           <text text-anchor="middle" x="840" y="199">reject</text>
-          <path class="flow" d="M160 140 H190" marker-end="url(#arr)"/>
-          <path class="flow" d="M350 140 H380" marker-end="url(#arr)"/>
-          <path class="flow" d="M540 140 H570" marker-end="url(#arr)"/>
-          <path class="conn" d="M460 170 V200" marker-end="url(#arr)"/>
-          <path class="flow" d="M730 140 C752 140 752 86 770 86" marker-end="url(#arr)"/>
-          <path class="flow" d="M730 140 H770" marker-end="url(#arr)"/>
-          <path class="flow" d="M730 140 C752 140 752 194 770 194" marker-end="url(#arr)"/>
+          <path class="flow" d="M160 140 H190" marker-end="url(#arr4)"/>
+          <path class="flow" d="M350 140 H380" marker-end="url(#arr4)"/>
+          <path class="flow" d="M540 140 H570" marker-end="url(#arr4)"/>
+          <path class="conn" d="M460 170 V200" marker-end="url(#arr4)"/>
+          <path class="flow" d="M730 140 C752 140 752 86 770 86" marker-end="url(#arr4)"/>
+          <path class="flow" d="M730 140 H770" marker-end="url(#arr4)"/>
+          <path class="flow" d="M730 140 C752 140 752 194 770 194" marker-end="url(#arr4)"/>
         </svg>
       </div>
-      
+
 <div class="demo">
         <div class="demo-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="t">extracteval · schema-driven extraction</span></div>
         <div class="demo-grid">
@@ -461,8 +505,10 @@
       </div>
       </div>
 
-      <div class="reveal" style="margin-top:36px;text-align:center"><a href="/showcase/">Try all 12 projects in your browser, running the real code &rarr;</a></div>
-
+      <a class="showcase-cta reveal" href="/showcase/">
+        <span><b>Try all 12 projects in your browser</b><small>Each one runs the real project code with Python in the page (Pyodide). The video-summarizer demo uses a mock model and the data-drift demo shows a recorded run; both are labeled.</small></span>
+        <span class="arw">→</span>
+      </a>
     </div>
   </section>
 
@@ -472,26 +518,31 @@
       <div class="bento-duo">
         <div class="card duo-card reveal" id="experience">
           <div class="section-label">Worked on</div><h2>Where I've worked</h2>
-          <div class="tl">
+          <div class="tl" id="tl">
+            <span class="tl-fill" aria-hidden="true"></span>
       <div class="tl-item reveal">
         <div class="tl-head"><span class="tl-role">AI Intern</span><span class="tl-when">Nov 2026–Present</span></div>
         <div class="tl-org">Thea Solutions LLC <span class=loc>/ Austin, TX · Remote</span></div>
         <div class="tl-meta">AWS S3, Lambda, and Textract; prompt engineering; GitHub Copilot; CI/CD.</div>
+        <div class="tl-tags"><span>AWS</span><span>Textract</span><span>Prompting</span><span>CI/CD</span></div>
       </div>
       <div class="tl-item reveal">
         <div class="tl-head"><span class="tl-role">Information Technology Analyst</span><span class="tl-when">May 2025–May 2026</span></div>
         <div class="tl-org">University of North Texas <span class=loc>/ Denton</span></div>
         <div class="tl-meta">Coordinated scheduling, attendance, and communications for student workers.</div>
+        <div class="tl-tags"><span>Operations</span><span>Communication</span></div>
       </div>
       <div class="tl-item reveal">
         <div class="tl-head"><span class="tl-role">AI Engineer</span><span class="tl-when">Mar 2023–Aug 2024</span></div>
         <div class="tl-org">Zensar Technologies <span class=loc>/ Hyderabad</span></div>
         <div class="tl-meta">Moved PySpark jobs to Delta tables; compared two models with MLflow on accuracy and cost; fixed a slow PySpark job with early filtering and fewer joins.</div>
+        <div class="tl-tags"><span>PySpark</span><span>Delta Lake</span><span>MLflow</span></div>
       </div>
       <div class="tl-item reveal">
         <div class="tl-head"><span class="tl-role">Android App Development Intern</span><span class="tl-when">Jan–Jun 2022</span></div>
         <div class="tl-org">Verzeo <span class=loc>/ Hyderabad · Hybrid</span></div>
         <div class="tl-meta">Built Android UI with the Android SDK; earned the program certificate.</div>
+        <div class="tl-tags"><span>Android SDK</span></div>
       </div>
           </div>
         </div>
@@ -504,37 +555,12 @@
         <div class="tl-meta">Coursework: Fundamentals of AI, Software Development for AI, Big Data and Data Science, Machine Learning, Data Visualization, Information Retrieval, Deep Learning, Feature Engineering, Natural Language Processing, Empirical Analysis, Data Mining.</div>
       </div>
           </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══ SKILLS + CREDENTIALS ═══ -->
-  <section class="bento-section">
-    <div class="wrap">
-      <div class="bento-duo">
-        <div class="card duo-card reveal" id="skills">
-          <div class="section-label">Stack</div><h2>What I work with</h2>
-          <div class="skill-group">
-            <h3>Languages</h3>
-            <div class="chips"><span class="chip">Python</span></div>
+          <div class="gpa">
+            <svg viewBox="0 0 120 120" class="ring" aria-hidden="true"><circle cx="60" cy="60" r="50" class="ring-bg"/><circle cx="60" cy="60" r="50" class="ring-fg" style="--p:.91"/></svg>
+            <div class="gpa-t"><b>3.64</b><small>GPA / 4.0</small></div>
           </div>
-          <div class="skill-group">
-            <h3>Machine Learning</h3>
-            <div class="chips"><span class="chip">Machine Learning</span><span class="chip">LLM Application Development</span><span class="chip">LLM Evaluation</span><span class="chip">Prompt Engineering</span><span class="chip">Natural Language Processing</span><span class="chip">Model Evaluation</span><span class="chip">scikit-learn</span><span class="chip">MLflow</span></div>
-          </div>
-          <div class="skill-group">
-            <h3>Data Engineering</h3>
-            <div class="chips"><span class="chip">PySpark</span><span class="chip">Data Engineering</span><span class="chip">Delta Lake</span><span class="chip">pandas</span><span class="chip">Data Cleaning</span></div>
-          </div>
-          <div class="skill-group">
-            <h3>Engineering</h3>
-            <div class="chips"><span class="chip">Flask</span><span class="chip">REST API Development</span><span class="chip">CLI Development</span><span class="chip">Docker</span><span class="chip">GitHub</span><span class="chip">Unit Testing</span><span class="chip">Cost Optimization</span></div>
-          </div>
-        </div>
-        <div class="card duo-card reveal" id="credentials">
-          <div class="section-label">Credentials</div><h2>Certifications</h2>
-          <ul class="cred-list">
+          <div class="section-label" style="margin-top:26px">Credentials</div>
+          <ul class="cred-list" id="credentials">
           <li><span class="arr">→</span> Hugging Face LLM Course <span class="meta">2026</span></li>
           <li><span class="arr">→</span> Databricks AI Agent <span class="meta">2026</span></li>
           <li><span class="arr">→</span> Responsive Web Design <span class="meta">freeCodeCamp · 2023</span></li>
@@ -544,21 +570,49 @@
     </div>
   </section>
 
+  <!-- ═══ SKILLS ═══ -->
+  <section class="bento-section" id="skills">
+    <div class="wrap">
+      <div class="reveal"><div class="section-label">Stack</div><h2>What I work with</h2><p class="section-lede">The number on each skill is how many of my projects use it. Click one to see those projects.</p></div>
+      <div class="skills-grid reveal" id="skillsGrid">
+        <div class="card skill-card"><h3>Languages</h3><div class="chips" data-skills="Python,TypeScript,JavaScript,SQL"></div></div>
+        <div class="card skill-card"><h3>Machine Learning</h3><div class="chips" data-skills="Machine Learning,LLM Application Development,LLM Evaluation,Prompt Engineering,Natural Language Processing,Model Evaluation,Time Series Forecasting,scikit-learn,MLflow,Anthropic API,Whisper,Embeddings"></div></div>
+        <div class="card skill-card"><h3>Data Engineering</h3><div class="chips" data-skills="PySpark,Data Engineering,Delta Lake,pandas,Data Cleaning,Polars,DuckDB,Plotly"></div></div>
+        <div class="card skill-card"><h3>Engineering</h3><div class="chips" data-skills="Flask,REST API Development,CLI Development,Docker,GitHub,Unit Testing,Cost Optimization,FastAPI,Streamlit,React,Pydantic,GitHub Actions,AWS"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ GITHUB LIVE ═══ -->
+  <section class="bento-section" id="activity">
+    <div class="wrap">
+      <div class="reveal"><div class="section-label">Live from GitHub</div><h2>Recently shipped</h2><p class="section-lede" id="ghLede">Pulled live from the GitHub API when you open this page.</p></div>
+      <div class="gh-grid reveal" id="ghGrid"></div>
+    </div>
+  </section>
+
   <!-- ═══ CONTACT ═══ -->
   <section class="bento-section" id="contact">
     <div class="wrap">
       <div class="card contact-card reveal">
-        <div class="section-label">Contact</div>
-        <p class="contact-sub">The fastest way to reach me is email: sharatchandrasai999@gmail.com</p>
-        <div class="contact-cta">
-          <a class="mailto" href="mailto:sharatchandrasai999@gmail.com">sharatchandrasai999@gmail.com <span class="arw">↗</span></a>
-          <a class="btn-sm resume-btn" href="resume.pdf" target="_blank" rel="noopener">Resume</a>
+        <div class="contact-l">
+          <div class="section-label">Contact</div>
+          <h2 class="contact-h">Let's talk about your AI team.</h2>
+          <p class="contact-sub">The fastest way to reach me is email: sharatchandrasai999@gmail.com. I usually reply within a day.</p>
+          <div class="contact-cta">
+            <a class="mailto" href="mailto:sharatchandrasai999@gmail.com">sharatchandrasai999@gmail.com <span class="arw">↗</span></a>
+            <button class="btn-sm" id="copyEmail" type="button">Copy email</button>
+            <a class="btn-sm resume-btn" href="resume.pdf" target="_blank" rel="noopener">Resume</a>
+          </div>
+          <div class="contact-links">
+            <a href="tel:+19406293865"><span class="lab">tel</span> (940) 629-3865</a>
+            <a class="linkedin-link" href="https://www.linkedin.com/in/sharat-chandra-sai-boddu-6504673a6" target="_blank" rel="noopener"><span class="lab">in</span> LinkedIn ↗</a>
+            <a class="github-link" href="https://github.com/sharatchandrasai999-sketch" target="_blank" rel="noopener"><span class="lab">gh</span> GitHub ↗</a>
+            <span><span class="lab">loc</span> Denton, TX</span>
+          </div>
         </div>
-        <div class="contact-links">
-          <a href="tel:+19406293865"><span class="lab">tel</span> (940) 629-3865</a>
-          <a class="linkedin-link" href="https://www.linkedin.com/in/sharat-chandra-sai-boddu-6504673a6" target="_blank" rel="noopener"><span class="lab">in</span> LinkedIn ↗</a>
-          <a class="github-link" href="https://github.com/sharatchandrasai999-sketch" target="_blank" rel="noopener"><span class="lab">gh</span> GitHub ↗</a>
-          <span><span class="lab">loc</span> Denton, TX</span>
+        <div class="contact-r" aria-hidden="true">
+          <div class="clock"><span class="clock-k">Local time in Denton</span><span class="clock-v" id="clock">--:--</span><span class="clock-s" id="clockS">Central Time</span></div>
         </div>
       </div>
     </div>
@@ -568,7 +622,7 @@
   <div class="wrap">
     <div class="foot">
       <span>© 2026 Sharat Chandra Sai Boddu</span>
-      <span>Built with plain HTML, CSS, and JavaScript. No framework.</span>
+      <span>Plain HTML, CSS and JavaScript. Charts are hand-built SVG. No framework. Press <b>⌘K</b> to jump anywhere.</span>
     </div>
   </div>
 </footer>
