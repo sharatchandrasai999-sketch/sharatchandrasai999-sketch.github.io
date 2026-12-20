@@ -514,7 +514,7 @@ input[type=range]{width:100%;accent-color:var(--signal);cursor:pointer;}
 .gh{background:var(--surface);border:1px solid var(--trace);border-radius:18px;padding:18px 20px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px;transition:transform .2s,border-color .2s;}
 .gh:hover{transform:translateY(-3px);border-color:var(--signal);}
 .gh-n{font-family:var(--mono);font-size:13px;font-weight:500;color:var(--ink);display:flex;align-items:center;gap:8px;}
-.gh-n::before{content:"";width:14px;height:14px;border-radius:3px;border:1.5px solid var(--stone);flex:none;}
+.gh-n::before{content:"";width:3px;height:15px;border-radius:2px;background:var(--signal);flex:none;}
 .gh p{font-size:13.5px;color:var(--stone);line-height:1.5;flex:1;}
 .gh-m{display:flex;gap:12px;font-family:var(--mono);font-size:11px;color:var(--faint);flex-wrap:wrap;}
 .gh-m .lang::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--signal);margin-right:5px;vertical-align:-1px;}
