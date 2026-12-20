@@ -68,11 +68,11 @@
       </article>
       <article class="card stat-card tint reveal">
         <div class="stat-label">Building</div>
-        <div><div class="stat-value stat-small">TokenLens</div><div class="stat-sub">Price an LLM prompt across 16 models before you send it.</div></div>
+        <div><div class="stat-value stat-small">Energy Forecasting</div><div class="stat-sub">Hourly grid demand forecast with 2.3% error and a <a href="https://predicting-the-grid.streamlit.app" target="_blank" rel="noopener">live dashboard</a>.</div></div>
       </article>
       <article class="card stat-card reveal">
         <div class="stat-label">GitHub</div>
-        <div><div class="stat-value">Merged PR #1726</div><div class="stat-sub">simonw/llm · 179 tests passing across 12 repos</div></div>
+        <div><div class="stat-value">Merged PR #1726</div><div class="stat-sub">simonw/llm · 574 tests passing across 16 repos</div></div>
       </article>
     </div>
   </section>
@@ -132,7 +132,7 @@
       </ul>
       <h4 class="case-h">Measured outcomes</h4>
 <ul class="case-list">
-        <li>56 tests passing, CI green.</li>
+        <li>138 tests passing, CI green.</li>
         <li>Prices prompts across 16 models; the cost table sorts cheapest first.</li>
         <li>On the demo input ("Summarize this contract in plain English.", 200 output tokens): 9 input tokens; cheapest is llama-3.1-8b at $0.00004; optimizing from claude-sonnet to mistral-large saves about 60%.</li>
         <li>Prices are estimates from a bundled price file, not live quotes. The page says so.</li>
@@ -194,7 +194,7 @@
       </ul>
       <h4 class="case-h">Measured outcomes</h4>
 <ul class="case-list">
-        <li>24 tests passing, CI green.</li>
+        <li>90 tests passing, CI green.</li>
         <li>On the 15-case invoices task with the mock provider: exact match 86.7%. Per field: invoice number 100%, customer 93.3%, date 100%, total 93.3%. Routing: 13 of 15 auto-approved, 1 sent to review, 1 rejected. These are mock-provider numbers, labeled as such on the page.</li>
       </ul>
       <div class="case-foot">
@@ -248,7 +248,7 @@
       </ul>
       <h4 class="case-h">Measured outcomes</h4>
 <ul class="case-list">
-        <li>24 tests passing, CI green.</li>
+        <li>97 tests passing, CI green.</li>
         <li>The free Groq backend (openai/gpt-oss-120b) summarized a real transcript end to end.</li>
         <li>No latency numbers are published, so none appear here. AWS deploy scripts and a cost doc exist; the app is not launched on AWS.</li>
       </ul>
@@ -259,25 +259,60 @@
     </article>
       <h3 class="grid-h reveal">All projects</h3>
       <div class="proj-grid">
+      <article class="proj reveal"><span class="tag-pill">ANALYTICS</span>
+
+        <h3>Energy Demand Forecasting</h3>
+        <p>Forecast hourly electricity demand for the PJM East grid from 16 years of load and weather data, with a 2.3% average error.</p>
+        <div class="proj-meta">25 tests &middot; live dashboard</div>
+        <div class="case-links"><a class="demo-link" href="https://predicting-the-grid.streamlit.app" target="_blank" rel="noopener">Live dashboard</a><a class="demo-link" href="https://energy-usage-forecasting-from-raw-data-to-a9u4mzn686.openbot.site" target="_blank" rel="noopener">Project story</a><a class="repo-link" href="https://github.com/sharatchandrasai999-sketch/energy-demand-forecasting" target="_blank" rel="noopener">GitHub &#8599;</a></div>
+      </article>
+      <article class="proj reveal"><span class="tag-pill">AGENT</span>
+
+        <h3>VeriClaim</h3>
+        <p>Judge consumer and warranty disputes with deterministic checks first and human review for the hard cases.</p>
+        <div class="proj-meta">62 tests</div>
+        <div class="case-links"><a class="demo-link" href="/vericlaim/">Recorded run</a><a class="repo-link" href="https://github.com/sharatchandrasai999-sketch/vericlaim" target="_blank" rel="noopener">GitHub &#8599;</a></div>
+      </article>
+      <article class="proj reveal"><span class="tag-pill">HEALTH</span>
+
+        <h3>ClaimGuard</h3>
+        <p>Check a Medicare claim against real CMS coverage rules before it is sent.</p>
+        <div class="proj-meta">31 tests</div>
+        <div class="case-links"><a class="repo-link" href="https://github.com/sharatchandrasai999-sketch/claim-guard" target="_blank" rel="noopener">GitHub &#8599;</a></div>
+      </article>
+      <article class="proj reveal"><span class="tag-pill">LOGISTICS</span>
+
+        <h3>CargoPulse</h3>
+        <p>Spot shipments at risk from live weather, earthquake and flight data, and draft reroutes.</p>
+        <div class="proj-meta">34 tests</div>
+        <div class="case-links"><a class="repo-link" href="https://github.com/sharatchandrasai999-sketch/cargo-pulse" target="_blank" rel="noopener">GitHub &#8599;</a></div>
+      </article>
+      <article class="proj reveal"><span class="tag-pill">SECURITY</span>
+
+        <h3>PatchBudget</h3>
+        <p>Scan a repo against the NIST vulnerability feed and check whether the vulnerable code is actually called.</p>
+        <div class="proj-meta">22 tests</div>
+        <div class="case-links"><a class="repo-link" href="https://github.com/sharatchandrasai999-sketch/patch-budget" target="_blank" rel="noopener">GitHub &#8599;</a></div>
+      </article>
       <article class="proj reveal"><span class="tag-pill">CLI</span>
 
         <h3>TokenLens</h3>
         <p>Price an LLM prompt across 16 models before you send it.</p>
-        <div class="proj-meta">56 tests</div>
+        <div class="proj-meta">138 tests</div>
         <div class="case-links"><a class="demo-link" href="/showcase/#tokenlens">Try it</a><a class="repo-link" href="https://github.com/sharatchandrasai999-sketch/tokenlens" target="_blank" rel="noopener">GitHub ↗</a></div>
       </article>
       <article class="proj reveal"><span class="tag-pill">EVAL</span>
 
         <h3>ExtractEval</h3>
         <p>Score LLM extractions against a schema, and send only the uncertain fields to review.</p>
-        <div class="proj-meta">24 tests</div>
+        <div class="proj-meta">90 tests</div>
         <div class="case-links"><a class="demo-link" href="/showcase/#extracteval">Try it</a><a class="repo-link" href="https://github.com/sharatchandrasai999-sketch/extracteval" target="_blank" rel="noopener">GitHub ↗</a></div>
       </article>
       <article class="proj reveal"><span class="tag-pill">API</span>
 
         <h3>Video Summarizer</h3>
         <p>Turn a long video into a short summary with key points and chapters.</p>
-        <div class="proj-meta">24 tests</div>
+        <div class="proj-meta">97 tests</div>
         <div class="case-links"><a class="demo-link" href="/showcase/#video-summarizer">Try it</a><a class="demo-link" href="/showcase/#video-summarizer">Watch the video</a><a class="repo-link" href="https://github.com/sharatchandrasai999-sketch/video-summarizer" target="_blank" rel="noopener">GitHub ↗</a></div>
       </article>
       <article class="proj reveal"><span class="tag-pill">SITE</span>
@@ -344,7 +379,7 @@
         <div class="case-links"><a class="demo-link" href="/showcase/#emailpilot">Try it</a><a class="repo-link" href="https://github.com/sharatchandrasai999-sketch/emailpilot" target="_blank" rel="noopener">GitHub ↗</a></div>
       </article>
       </div>
-      <p class="grid-foot reveal">179 tests passing across 12 repos. Every demo above runs the real project code in your browser, with no server and no API key. The video-summarizer demo runs in mock mode, and the data-drift demo shows a recorded run. Both are labeled on the page.</p>
+      <p class="grid-foot reveal">574 tests passing across 16 repos. Every &quot;Try it&quot; demo above runs the real project code in your browser, with no server and no API key. The video-summarizer demo runs in mock mode, and the data-drift demo shows a recorded run. Both are labeled on the page.</p>
     </div>
   </section>
 
